@@ -10,7 +10,7 @@ npm install -g @lambdatest/smartui-cli@latest
 # Project setup
 mkdir smartui-project && cd smartui-project
 npm init -y
-npm install @lambdatest/smartui-cli@latest playwright @playwright/test --save-dev
+npm install @lambdatest/smartui-cli@latest @lambdatest/playwright-driver playwright @playwright/test --save-dev
 
 # Install browsers
 npx playwright install chromium
@@ -57,11 +57,29 @@ smartui-project/
 
 ### Environment Setup
 ```bash
-# Set LambdaTest credentials
+# Set LambdaTest credentials (in the shell or CI secrets, never in a committed file)
 export LT_USERNAME="your-username"
 export LT_ACCESS_KEY="your-access-key"
+
+# Name the project: a new name creates it, and no token is needed
+export PROJECT_NAME="shop-web"
+# or, for a project that already exists, its token from the SmartUI dashboard
 export PROJECT_TOKEN="your-smartui-project-token"
 ```
+
+The snapshot call comes from the driver package for the framework
+(`@lambdatest/playwright-driver`, `@lambdatest/selenium-driver`,
+`@lambdatest/cypress-driver`, `@lambdatest/puppeteer-driver`,
+`@lambdatest/wdio-driver`), not from `@lambdatest/smartui-cli`:
+
+```javascript
+const { smartuiSnapshot } = require('@lambdatest/playwright-driver');
+
+await page.goto('https://example.com/pricing');
+await smartuiSnapshot(page, 'Pricing');
+```
+
+The first build of a project becomes its baseline, so it shows no changes.
 
 ---
 
@@ -641,7 +659,7 @@ visual-gate:
 | 8 | Viewport mismatch between runs | Different `viewports` in config | Pin viewport config in `.smartui.json`; match in Playwright config |
 | 9 | Elements shifted between comparisons | Lazy-loaded images change layout | Use `waitForLoadState('networkidle')` and explicit element waits |
 | 10 | Cookie/GDPR banner in screenshots | Banner appears inconsistently | Remove or dismiss banners before screenshot; add to `removeSelectors` |
-| 11 | Build not appearing in dashboard | Credentials not set in env | Verify `LT_USERNAME`, `LT_ACCESS_KEY`, `PROJECT_TOKEN` are exported |
+| 11 | Build not appearing in dashboard | Credentials not set in env | Verify `LT_USERNAME` and `LT_ACCESS_KEY` are exported, with `PROJECT_NAME` or `PROJECT_TOKEN` |
 | 12 | Screenshots identical but marked diff | Sub-pixel rendering or scrollbar | Set explicit viewport, hide scrollbars via CSS, use `ignoreAntialiasing` |
 
 ---
