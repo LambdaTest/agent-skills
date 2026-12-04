@@ -181,8 +181,12 @@ The CLI opens each URL itself. `waitForTimeout` is optional, in milliseconds.
 
 ### Storybook
 
+Storybook uses a separate package, `@lambdatest/smartui-storybook`, not the CLI above. Both install a `smartui`
+command, so keep them out of the same global install.
+
 ```bash
-npx smartui storybook http://localhost:6006 --config smartui.config.json
+npm install --save-dev @lambdatest/smartui-storybook
+npx smartui storybook http://localhost:6006 --config .smartui-storybook.json
 ```
 
 ## Tests that already run on the TestMu AI grid
