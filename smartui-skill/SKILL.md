@@ -77,6 +77,8 @@ npx smartui config:create .smartui.json
 
 - `browsers`: `chrome`, `firefox`, `safari`, `edge`.
 - `viewports`: up to 5, each as `[width]` or `[width, height]`.
+- `waitForPageRender` (up to 300000) and `waitForTimeout` (up to 30000), in
+  milliseconds at the top level, delay the capture for pages that render late.
 - Add `"smartIgnore": true` at the top level to stop content that only moved
   (pushed down by a new banner, for example) from being flagged as a change.
 - Commit the file. Changing browsers or viewports later changes which
