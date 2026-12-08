@@ -1,6 +1,6 @@
 ---
 name: rook-skill
-license: Apache-2.0
+license: MIT
 compatibility: Live testing requires the Rook CLI, network access and a TestMu AI account; CI examples require bash and jq.
 description: Use rook to test, evaluate, red-team or regression-check an AI agent the user owns, or to interpret saved Rook results. Does not apply to ordinary unit tests, browser automation or web UI checks without an AI agent under test.
 ---

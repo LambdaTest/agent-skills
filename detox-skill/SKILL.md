@@ -6,14 +6,12 @@ description: >
   and TestMu AI cloud. Use when user mentions "Detox", "React Native test",
   "element(by.id())", "device.launchApp". Triggers on: "Detox", "React Native E2E",
   "React Native test", "element(by.id)", "device.launchApp".
-languages:
-  - JavaScript
-  - TypeScript
-category: mobile-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "mobile-testing"
 ---
 
 # Detox Automation Skill

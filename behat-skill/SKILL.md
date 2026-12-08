@@ -5,13 +5,12 @@ description: >
   for browser testing. Use when user mentions "Behat", "PHP BDD", "Mink",
   "behat.yml". Triggers on: "Behat", "PHP BDD", "Mink", "behat.yml",
   "FeatureContext PHP".
-languages:
-  - PHP
-category: bdd-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "PHP"
+  category: "bdd-testing"
 ---
 
 # Behat BDD Skill

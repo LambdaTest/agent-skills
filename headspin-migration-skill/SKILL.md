@@ -12,16 +12,12 @@ description: >
   headspin:selector, headspin:quitSession, automation-config, hs connect
   browser, or wants a migration plan, estimate, PR or checklist for a repo
   currently on HeadSpin, even without the word migrate.
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - C#
-category: mobile-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, C#"
+  category: "mobile-testing"
 ---
 
 # HeadSpin to TestMu AI migration

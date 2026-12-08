@@ -5,13 +5,12 @@ description: >
   jQuery-like content DSL and page object pattern. Use when user mentions "Geb",
   "Groovy test", "GebSpec", "Browser.drive". Triggers on: "Geb", "GebSpec",
   "Groovy browser test", "Browser.drive".
-languages:
-  - Groovy
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Groovy"
+  category: "e2e-testing"
 ---
 
 # Geb Automation Skill

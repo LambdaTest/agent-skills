@@ -16,22 +16,12 @@ description: >
   enableVNC, moon:options, aerokube, or wants a migration plan, estimate, PR
   or checklist for a repo currently on self-hosted grids and local runners,
   even without the word migrate.
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - TypeScript
-  - C#
-  - Ruby
-  - PHP
-  - Kotlin
-  - Swift
-  - YAML
-category: cloud-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, TypeScript, C#, Ruby, PHP, Kotlin, Swift, YAML"
+  category: "cloud-testing"
 ---
 
 # Self-hosted grids and local runners to TestMu AI migration

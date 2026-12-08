@@ -1,0 +1,29 @@
+name: Validate skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  spec:
+    name: Agent Skills spec and marketplace
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: SKILL.md frontmatter follows the Agent Skills spec
+        run: python3 scripts/validate_spec.py .
+      - name: Marketplace lists only skills that exist
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          m = json.load(open(".claude-plugin/marketplace.json"))
+          missing = [s for p in m["plugins"] for s in p["skills"] if not os.path.isfile(os.path.join(s, "SKILL.md"))]
+          if missing:
+              sys.exit(f"marketplace.json lists skills with no SKILL.md: {missing}")
+          print(f"{sum(len(p['skills']) for p in m['plugins'])} skills in {len(m['plugins'])} plugins, all present")
+          PY

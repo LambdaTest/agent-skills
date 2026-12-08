@@ -5,14 +5,12 @@ description: >
   Jest-compatible API with ESM support and HMR. Use when user mentions "Vitest",
   "vi.mock", "vitest.config". Triggers on: "Vitest", "vi.mock", "vi.fn",
   "Vite test", "vitest config".
-languages:
-  - JavaScript
-  - TypeScript
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "unit-testing"
 ---
 
 # Vitest Testing Skill

@@ -6,14 +6,12 @@ description: >
   Use when user mentions "Protractor", "element(by.model())", "Angular E2E".
   Triggers on: "Protractor", "element(by.model)", "Angular E2E test",
   "protractor.conf".
-languages:
-  - JavaScript
-  - TypeScript
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "e2e-testing"
 ---
 
 # Protractor Automation Skill (Deprecated)

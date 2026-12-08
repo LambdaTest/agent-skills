@@ -9,15 +9,12 @@ description: >
   "visual regression", "screenshot comparison", "visual testing". Triggers on:
   "SmartUI", "visual regression", "screenshot comparison", "pixel diff",
   "visual testing LambdaTest", "add a snapshot", "set up SmartUI".
-languages:
-  - JavaScript
-  - TypeScript
-  - Java
-category: visual-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.1"
+  languages: "JavaScript, TypeScript, Java"
+  category: "visual-testing"
 ---
 
 # SmartUI Visual Regression Skill

@@ -5,13 +5,12 @@ description: >
   methods and test case classes. Use when user mentions "Test::Unit",
   "assert_equal Ruby", "Ruby test-unit". Triggers on: "Test::Unit",
   "Ruby test-unit", "assert_equal Ruby" (not RSpec).
-languages:
-  - Ruby
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Ruby"
+  category: "unit-testing"
 ---
 
 # Test::Unit Ruby Skill

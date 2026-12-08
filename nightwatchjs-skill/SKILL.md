@@ -5,14 +5,12 @@ description: >
   Selenium WebDriver, built-in assertions, and page objects. Use when user
   mentions "Nightwatch", "NightwatchJS", "nightwatch.conf.js". Triggers on:
   "Nightwatch", "NightwatchJS", "nightwatch test".
-languages:
-  - JavaScript
-  - TypeScript
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "e2e-testing"
 ---
 
 # NightwatchJS Automation Skill

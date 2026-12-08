@@ -10,18 +10,12 @@ description: >
   APPLITOOLS_API_KEY, applitools.config.js, match levels, the Ultrafast Grid or
   Applitools baselines, or asks for the SmartUI equivalent of an Eyes call,
   setting or match level.
-languages:
-  - JavaScript
-  - TypeScript
-  - Python
-  - Java
-  - C#
-  - Ruby
-category: visual-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript, Python, Java, C#, Ruby"
+  category: "visual-testing"
 ---
 
 # Applitools Eyes to TestMu AI SmartUI migration

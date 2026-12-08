@@ -5,13 +5,12 @@ description: >
   IClassFixture, and FluentAssertions. Use when user mentions "xUnit",
   "[Fact]", "[Theory]", "Assert.Equal", "C# xUnit". Triggers on: "xUnit",
   "[Fact]", "[Theory]", "Assert.Equal C#", "xUnit.net".
-languages:
-  - C#
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "C#"
+  category: "unit-testing"
 ---
 
 # xUnit.net Testing Skill

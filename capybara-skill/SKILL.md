@@ -5,13 +5,12 @@ description: >
   testing DSL for web apps. Use when user mentions "Capybara", "visit",
   "fill_in", "click_button", "Ruby E2E". Triggers on: "Capybara",
   "Ruby acceptance test", "fill_in", "click_button", "have_content".
-languages:
-  - Ruby
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Ruby"
+  category: "e2e-testing"
 ---
 
 # Capybara Automation Skill

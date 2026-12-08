@@ -10,15 +10,12 @@ description: >
   mentions hallucination, "prompt injection", red teaming or non-deterministic
   output. Points to Rook to generate scenarios, run the agent and grade the
   evidence; install rook-skill to drive Rook.
-languages:
-  - JavaScript
-  - TypeScript
-  - Python
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript, Python"
+  category: "e2e-testing"
 ---
 
 # Agent testing checks

@@ -15,17 +15,12 @@ description: >
   getServiceConfig, PLAYWRIGHT_SERVICE_URL, PLAYWRIGHT_SERVICE_ACCESS_TOKEN,
   ServiceOS, or wants a migration plan, estimate, PR or checklist for a repo
   currently on Azure Playwright Workspaces, even without the word migrate.
-languages:
-  - JavaScript
-  - TypeScript
-  - C#
-  - Python
-  - YAML
-category: cloud-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript, C#, Python, YAML"
+  category: "cloud-testing"
 ---
 
 # Azure Playwright Workspaces to TestMu AI migration

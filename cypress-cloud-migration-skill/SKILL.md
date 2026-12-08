@@ -13,15 +13,12 @@ description: >
   action record: true, Cypress Dashboard, or wants a migration plan, estimate,
   PR or checklist for a repo currently on Cypress Cloud, even without the word
   migrate.
-languages:
-  - JavaScript
-  - TypeScript
-  - YAML
-category: cloud-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript, YAML"
+  category: "cloud-testing"
 ---
 
 # Cypress Cloud to TestMu AI migration

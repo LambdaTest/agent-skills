@@ -8,13 +8,12 @@ description: >
   SpecFlow, or test on browsers/Android/iOS. Triggers on: "Reqnroll", "BDD", "Gherkin",
   ".feature file", "step definition", "SpecFlow migration", "Selenium C#", "Appium C#",
   "TestMu", "LambdaTest", "NUnit BDD", "reqnroll.actions.json".
-languages:
-  - C#
-category: bdd-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "C#"
+  category: "bdd-testing"
 ---
 
 ## Overview

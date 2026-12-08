@@ -8,7 +8,7 @@
 
 ## Getting Started
 
-[TestMu AI](https://www.testmuai.com/) is the world's first full-stack AI Agentic Quality Engineering platform that empowers teams to test intelligently, smarter, and ship faster. Built for scale, it offers a full-stack testing cloud with 10K+ real devices and 3,000+ browsers. With AI-native test management, MCP servers, and agent-based automation, TestMu AI supports Selenium, Appium, Playwright, and all major frameworks for End-to-End (E2E) testing. 
+[TestMu AI](https://www.testmuai.com/) is the world's first full-stack AI Agentic Quality Engineering platform that empowers teams to test intelligently, smarter, and ship faster. Built for scale, it offers a full-stack testing cloud with 50,000+ real devices and 3,000+ browsers. With AI-native test management, MCP servers, and agent-based automation, TestMu AI supports Selenium, Appium, Playwright, and all major frameworks for End-to-End (E2E) testing. 
 
 With TestMu AI (Formerly LambdaTest), you can install production-grade Agent Skills for every major test automation framework across 15+ languages, enabling AI coding assistants like Claude Code, Copilot, Cursor, and Gemini CLI to write expert-level test automation code.
 
@@ -58,6 +58,36 @@ npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill
 
 # Browse all available skills
 npx agentskillsforall list https://github.com/LambdaTest/agent-skills.git
+```
+
+### Install from your agent's plugin marketplace
+
+**Claude Code.** The skills are grouped into 8 plugins by job. Add the marketplace once, then install the plugins you need:
+
+```bash
+/plugin marketplace add LambdaTest/agent-skills
+/plugin install testmu-web-e2e@testmu-agent-skills
+```
+
+| Plugin | Skills for |
+|---|---|
+| `testmu-web-e2e` | Playwright, Selenium, Cypress, WebdriverIO and 13 more browser E2E frameworks |
+| `testmu-mobile` | Appium, Espresso, XCUITest, Flutter, Detox |
+| `testmu-unit` | Jest, Vitest, pytest, JUnit 5, TestNG and 10 more |
+| `testmu-bdd` | Cucumber, SpecFlow, Behave, Behat and 4 more |
+| `testmu-practices` | Flaky test fixes, framework migration, CI/CD pipelines |
+| `testmu-cloud` | HyperExecute, SmartUI, accessibility |
+| `testmu-agent-testing` | Coverage checklist for testing AI agents |
+| `testmu-migrations` | Moving suites from other testing clouds to TestMu AI |
+
+Install any of them the same way: `/plugin install <plugin>@testmu-agent-skills`.
+
+On Claude Code 2.1.275 or later, one line does both steps: `/plugin install testmu-web-e2e --marketplace LambdaTest/agent-skills`.
+
+**Vercel's `skills` CLI.** If you already use it, install a single skill with:
+
+```bash
+npx skills add LambdaTest/agent-skills --skill playwright-skill
 ```
 
 Then ask your AI assistant naturally:

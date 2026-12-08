@@ -14,18 +14,12 @@ description: >
   install/pre_test/test, appium --base-path, 127.0.0.1:4723 inside a Device
   Farm package, or wants a migration plan, estimate, PR or checklist for a
   repo currently on AWS Device Farm, even without the word migrate.
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - Kotlin
-  - Swift
-  - YAML
-category: mobile-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, Kotlin, Swift, YAML"
+  category: "mobile-testing"
 ---
 
 # AWS Device Farm to TestMu AI migration

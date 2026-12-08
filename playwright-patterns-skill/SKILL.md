@@ -9,14 +9,12 @@ description: >
   strategy", "strict mode violation" or "my Playwright test keeps timing out".
   To scaffold a new Playwright project or run on TestMu AI cloud, use
   playwright-skill.
-languages:
-  - JavaScript
-  - TypeScript
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "e2e-testing"
 ---
 
 # Playwright patterns

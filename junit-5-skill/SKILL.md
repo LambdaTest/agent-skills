@@ -6,13 +6,12 @@ description: >
   Mockito, and nested tests. Use when user mentions "JUnit", "JUnit 5",
   "@Test", "assertEquals", "Assertions", "Java unit test". Triggers on:
   "JUnit", "@Test", "assertEquals", "Java test", "unit test Java".
-languages:
-  - Java
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java"
+  category: "unit-testing"
 ---
 
 # JUnit 5 Testing Skill

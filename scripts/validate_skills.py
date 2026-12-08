@@ -40,14 +40,18 @@ def validate_frontmatter(skill_dir, content):
         errors.append(f"{skill_dir}: Missing 'name' in frontmatter")
     if not re.search(r'^description:', fm, re.MULTILINE):
         errors.append(f"{skill_dir}: Missing 'description' in frontmatter")
-    if not re.search(r'^languages:', fm, re.MULTILINE):
-        warnings.append(f"{skill_dir}: Missing 'languages' in frontmatter")
-    if not re.search(r'^category:', fm, re.MULTILINE):
-        warnings.append(f"{skill_dir}: Missing 'category' in frontmatter")
-    else:
-        cat = re.search(r'^category:\s*(.+)', fm, re.MULTILINE)
-        if cat and cat.group(1).strip() not in VALID_CATEGORIES:
-            warnings.append(f"{skill_dir}: Unknown category '{cat.group(1).strip()}'")
+    # Agent Skills spec (agentskills.io/specification) allows only these top-level keys.
+    # languages and category live under metadata as strings.
+    for key in ('languages', 'category'):
+        if re.search(rf'^{key}:', fm, re.MULTILINE):
+            errors.append(f"{skill_dir}: '{key}' must be under metadata, not top-level (Agent Skills spec)")
+    if not re.search(r'^\s+languages:', fm, re.MULTILINE):
+        warnings.append(f"{skill_dir}: Missing 'metadata.languages' in frontmatter")
+    cat = re.search(r'^\s+category:\s*"?([^"\n]+?)"?\s*$', fm, re.MULTILINE)
+    if not cat:
+        warnings.append(f"{skill_dir}: Missing 'metadata.category' in frontmatter")
+    elif cat.group(1).strip() not in VALID_CATEGORIES:
+        warnings.append(f"{skill_dir}: Unknown category '{cat.group(1).strip()}'")
 
     if not re.search(r'^license:', fm, re.MULTILINE):
         warnings.append(f"{skill_dir}: Missing 'license' in frontmatter (e.g. license: MIT)")
@@ -99,7 +103,7 @@ def validate_skill(skill_dir):
         warnings.append(f"{skill_dir}: SKILL.md doesn't reference playbook.md")
 
     # Optional: E2E skills that support cloud should have cloud-integration or shared link
-    cat_match = re.search(r'^category:\s*(\S+)', content[:2000], re.MULTILINE)
+    cat_match = re.search(r'^\s+category:\s*"?([^"\s]+)"?', content[:2000], re.MULTILINE)
     category = cat_match.group(1).strip() if cat_match else ''
     if category == 'e2e-testing':
         has_cloud_ref = os.path.exists(os.path.join(ref_dir, 'cloud-integration.md')) if os.path.isdir(ref_dir) else False

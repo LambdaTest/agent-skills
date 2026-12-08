@@ -6,14 +6,12 @@ description: >
   cloud real devices. Use when user mentions "Espresso", "onView", "ViewMatchers",
   "Android UI test", or "instrumentation test". Triggers on: "Espresso",
   "onView", "ViewMatchers", "Android UI test", "instrumentation", "TestMu".
-languages:
-  - Java
-  - Kotlin
-category: mobile-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Kotlin"
+  category: "mobile-testing"
 ---
 
 # Espresso Automation Skill

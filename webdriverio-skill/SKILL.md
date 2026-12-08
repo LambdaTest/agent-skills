@@ -5,14 +5,12 @@ description: >
   Supports local and TestMu AI cloud. Use when user mentions "WebdriverIO",
   "WDIO", "wdio.conf", "browser.url", "$", "$$". Triggers on: "WebdriverIO",
   "WDIO", "wdio", "browser.$".
-languages:
-  - JavaScript
-  - TypeScript
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "e2e-testing"
 ---
 
 # WebdriverIO Automation Skill

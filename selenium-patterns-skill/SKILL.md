@@ -9,16 +9,12 @@ description: >
   ElementClickInterceptedException, Thread.sleep or "Selenium best practices".
   To scaffold a new Selenium project or run on TestMu AI cloud, use
   selenium-skill.
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - C#
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, C#"
+  category: "e2e-testing"
 ---
 
 # Selenium patterns

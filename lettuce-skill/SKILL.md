@@ -5,13 +5,12 @@ description: >
   Note: Lettuce is legacy/unmaintained; consider Behave for new projects. Use when
   user specifically mentions "Lettuce". Triggers on: "Lettuce", "lettuce test",
   "lettuce BDD".
-languages:
-  - Python
-category: bdd-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Python"
+  category: "bdd-testing"
 ---
 
 # Lettuce BDD Skill (Legacy)

@@ -5,13 +5,12 @@ description: >
   test framework for Node.js. Use when user mentions "Nemo.js", "nemo
   automation". Triggers on: "Nemo.js", "nemo automation", "nemo test",
   "PayPal test framework".
-languages:
-  - JavaScript
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript"
+  category: "e2e-testing"
 ---
 
 # Nemo.js Automation Skill

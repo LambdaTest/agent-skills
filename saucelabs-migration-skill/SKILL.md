@@ -13,22 +13,12 @@ description: >
   SAUCE_USERNAME, sauce:job-result, storage:filename=, or wants a migration
   plan, estimate, PR or checklist for a repo currently on Sauce Labs, even
   without the word migrate.
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - TypeScript
-  - C#
-  - Ruby
-  - PHP
-  - Kotlin
-  - Swift
-  - YAML
-category: cloud-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, TypeScript, C#, Ruby, PHP, Kotlin, Swift, YAML"
+  category: "cloud-testing"
 ---
 
 # Sauce Labs to TestMu AI migration

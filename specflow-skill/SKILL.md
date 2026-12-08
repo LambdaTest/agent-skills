@@ -5,13 +5,12 @@ description: >
   step bindings. Use when user mentions "SpecFlow", "C# BDD", ".NET Gherkin",
   "[Binding]", "[Given]/[When]/[Then]". Triggers on: "SpecFlow", "C# BDD",
   ".NET BDD", "step bindings", "[Binding]".
-languages:
-  - C#
-category: bdd-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "C#"
+  category: "bdd-testing"
 ---
 
 # SpecFlow BDD Skill

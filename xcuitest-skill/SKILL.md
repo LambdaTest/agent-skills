@@ -6,14 +6,12 @@ description: >
   and TestMu AI cloud real devices. Use when user mentions "XCUITest", "XCTest",
   "iOS UI test", "Swift test", "XCUIApplication". Triggers on: "XCUITest",
   "XCTest UI", "iOS UI test", "Swift UI test", "XCUIApplication", "TestMu".
-languages:
-  - Swift
-  - Objective-C
-category: mobile-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Swift, Objective-C"
+  category: "mobile-testing"
 ---
 
 # XCUITest Automation Skill

@@ -9,18 +9,12 @@ description: >
   LambdaTest, mentions @percy/cli, percy exec, percySnapshot, percyScreenshot,
   PERCY_TOKEN, .percy.yml, App Percy or Percy baselines, or asks for the
   SmartUI equivalent of a Percy command, option or SDK call.
-languages:
-  - JavaScript
-  - TypeScript
-  - Python
-  - Java
-  - C#
-  - Ruby
-category: visual-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript, Python, Java, C#, Ruby"
+  category: "visual-testing"
 ---
 
 # Percy to TestMu AI SmartUI migration

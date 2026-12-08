@@ -7,15 +7,12 @@ description: >
   "a11y", "WCAG", "accessibility scan", "accessibility testing". Triggers on:
   "accessibility testing", "a11y scan", "WCAG compliance", "accessibility audit
   LambdaTest", "is my page accessible".
-languages:
-  - JavaScript
-  - TypeScript
-  - Java
-category: accessibility-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript, Java"
+  category: "accessibility-testing"
 ---
 
 # Accessibility Testing Skill

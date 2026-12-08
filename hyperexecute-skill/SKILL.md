@@ -7,14 +7,12 @@ description: >
   hyperexecute.yaml, HyperExecute CLI, autosplit, matrix execution,
   LambdaTest grid, cloud test runs, CI test orchestration, or migrating
   Playwright/Cypress/Selenium/Pytest/WebdriverIO tests to HyperExecute.
-languages:
-  - YAML
-  - JavaScript
-category: cloud-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "2.0"
+  languages: "YAML, JavaScript"
+  category: "cloud-testing"
 ---
 
 # HyperExecute Operator

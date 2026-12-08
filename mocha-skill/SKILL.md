@@ -4,14 +4,12 @@ description: >
   Generates Mocha tests in JavaScript with Chai assertions and Sinon mocking.
   Use when user mentions "Mocha", "Chai", "sinon", "describe/it (not Jest)".
   Triggers on: "Mocha", "Chai", "sinon", "mocha test".
-languages:
-  - JavaScript
-  - TypeScript
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "unit-testing"
 ---
 
 # Mocha Testing Skill
