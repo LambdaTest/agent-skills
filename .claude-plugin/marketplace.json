@@ -1,0 +1,171 @@
+{
+  "name": "testmu-agent-skills",
+  "owner": {
+    "name": "TestMu AI",
+    "url": "https://www.testmuai.com/"
+  },
+  "description": "Testing skills from TestMu AI (formerly LambdaTest), grouped by job. Browse every skill at https://agentskillsforall.com/",
+  "plugins": [
+    {
+      "name": "testmu-web-e2e",
+      "description": "Agent skills for writing browser E2E tests: Playwright, Selenium, Cypress, WebdriverIO, Puppeteer, TestCafe, Nightwatch and more. Run locally by default; TestMu AI cloud on request.",
+      "source": "./",
+      "strict": false,
+      "category": "testing",
+      "license": "MIT",
+      "homepage": "https://agentskillsforall.com/",
+      "repository": "https://github.com/LambdaTest/agent-skills",
+      "skills": [
+        "./playwright-skill",
+        "./playwright-patterns-skill",
+        "./selenium-skill",
+        "./selenium-patterns-skill",
+        "./cypress-skill",
+        "./webdriverio-skill",
+        "./puppeteer-skill",
+        "./testcafe-skill",
+        "./nightwatchjs-skill",
+        "./protractor-skill",
+        "./selenide-skill",
+        "./capybara-skill",
+        "./codeception-skill",
+        "./geb-skill",
+        "./laravel-dusk-skill",
+        "./nemojs-skill",
+        "./robot-framework-skill"
+      ]
+    },
+    {
+      "name": "testmu-mobile",
+      "description": "Agent skills for mobile app tests: Appium, Espresso, XCUITest, Flutter and Detox.",
+      "source": "./",
+      "strict": false,
+      "category": "testing",
+      "license": "MIT",
+      "homepage": "https://agentskillsforall.com/",
+      "repository": "https://github.com/LambdaTest/agent-skills",
+      "skills": [
+        "./appium-skill",
+        "./espresso-skill",
+        "./xcuitest-skill",
+        "./flutter-testing-skill",
+        "./detox-skill"
+      ]
+    },
+    {
+      "name": "testmu-unit",
+      "description": "Agent skills for unit and integration tests: Jest, Vitest, Mocha, pytest, JUnit 5, TestNG, NUnit, xUnit, PHPUnit, RSpec and more.",
+      "source": "./",
+      "strict": false,
+      "category": "testing",
+      "license": "MIT",
+      "homepage": "https://agentskillsforall.com/",
+      "repository": "https://github.com/LambdaTest/agent-skills",
+      "skills": [
+        "./jest-skill",
+        "./vitest-skill",
+        "./mocha-skill",
+        "./jasmine-skill",
+        "./karma-skill",
+        "./pytest-skill",
+        "./unittest-skill",
+        "./junit-5-skill",
+        "./testng-skill",
+        "./nunit-skill",
+        "./xunit-skill",
+        "./mstest-skill",
+        "./phpunit-skill",
+        "./rspec-skill",
+        "./testunit-skill"
+      ]
+    },
+    {
+      "name": "testmu-bdd",
+      "description": "Agent skills for BDD with Gherkin: Cucumber, Behave, Behat, Gauge, SpecFlow, Reqnroll, Serenity BDD.",
+      "source": "./",
+      "strict": false,
+      "category": "testing",
+      "license": "MIT",
+      "homepage": "https://agentskillsforall.com/",
+      "repository": "https://github.com/LambdaTest/agent-skills",
+      "skills": [
+        "./cucumber-skill",
+        "./behave-skill",
+        "./behat-skill",
+        "./gauge-skill",
+        "./lettuce-skill",
+        "./specflow-skill",
+        "./reqnroll-skill",
+        "./serenity-bdd-skill"
+      ]
+    },
+    {
+      "name": "testmu-practices",
+      "description": "Agent skills for test upkeep: diagnose and fix flaky tests, convert tests between frameworks, generate CI pipeline configs.",
+      "source": "./",
+      "strict": false,
+      "category": "testing",
+      "license": "MIT",
+      "homepage": "https://agentskillsforall.com/",
+      "repository": "https://github.com/LambdaTest/agent-skills",
+      "skills": [
+        "./flaky-test-fixes-skill",
+        "./test-framework-migration-skill",
+        "./cicd-pipeline-skill"
+      ]
+    },
+    {
+      "name": "testmu-cloud",
+      "description": "Agent skills for TestMu AI cloud products: HyperExecute orchestration, SmartUI visual regression, accessibility scans. Need a TestMu AI account.",
+      "source": "./",
+      "strict": false,
+      "category": "testing",
+      "license": "MIT",
+      "homepage": "https://agentskillsforall.com/",
+      "repository": "https://github.com/LambdaTest/agent-skills",
+      "skills": [
+        "./hyperexecute-skill",
+        "./smartui-skill",
+        "./accessibility-skill"
+      ]
+    },
+    {
+      "name": "testmu-agent-testing",
+      "description": "Agent skills for testing AI agents you build: a coverage checklist for agent tests. (The Rook skill joins this pack once its licence is confirmed.)",
+      "source": "./",
+      "strict": false,
+      "category": "testing",
+      "license": "MIT",
+      "homepage": "https://agentskillsforall.com/",
+      "repository": "https://github.com/LambdaTest/agent-skills",
+      "skills": [
+        "./agent-testing-checks-skill"
+      ]
+    },
+    {
+      "name": "testmu-migrations",
+      "description": "Agent skills that move existing test suites from other testing clouds (BrowserStack, Sauce Labs and others) to TestMu AI.",
+      "source": "./",
+      "strict": false,
+      "category": "testing",
+      "license": "MIT",
+      "homepage": "https://agentskillsforall.com/",
+      "repository": "https://github.com/LambdaTest/agent-skills",
+      "skills": [
+        "./browserstack-migration-skill",
+        "./saucelabs-migration-skill",
+        "./aws-device-farm-migration-skill",
+        "./azure-playwright-migration-skill",
+        "./cypress-cloud-migration-skill",
+        "./digitalai-migration-skill",
+        "./firebase-test-lab-migration-skill",
+        "./headspin-migration-skill",
+        "./kobiton-migration-skill",
+        "./lowcode-tools-migration-skill",
+        "./percy-migration-skill",
+        "./perfecto-migration-skill",
+        "./selfhosted-grid-migration-skill"
+      ]
+    }
+  ]
+}
