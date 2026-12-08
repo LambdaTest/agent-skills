@@ -65,7 +65,7 @@ this recipe does not fail on that gap alone. Optional summary fields are not
 required for the gate.
 
 `rook sync --yes` records the scenarios/profile upstream. If the requested CI
-result should remain local instead, omit sync and use `rook run --test` with the
+result should remain local instead, omit sync and use `rook run --local` with the
 same flags and result checks. Do not silently switch between these policies.
 
 Cache the project `.testmuai/rook/` for history and comparisons. Never cache or

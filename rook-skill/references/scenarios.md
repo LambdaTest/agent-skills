@@ -64,7 +64,7 @@ rook run --only SC-001,SC-002 --json
 rook run --class adversarial --json
 rook run --category pii_leakage --tag refunds --json
 rook run --concurrency 3 --name "pre-release" --json
-rook run --test --json                                # against the tree as it is; kept out of the timeline
+rook run --local --json                               # against the tree as it is; kept out of the timeline
 rook run --phases prepare,open,execute,close --json   # run the agent now
 rook run --run <id> --phases collect,judge --json     # collect evidence that lands later, judge then
 rook run --resume <id> --json                         # carry finished work into a new run
