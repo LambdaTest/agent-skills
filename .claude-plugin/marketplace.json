@@ -155,6 +155,7 @@
       "skills": [
         "./browserstack-migration-skill",
         "./saucelabs-migration-skill",
+        "./applitools-migration-skill",
         "./aws-device-farm-migration-skill",
         "./azure-playwright-migration-skill",
         "./cypress-cloud-migration-skill",
