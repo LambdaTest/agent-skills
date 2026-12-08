@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
   "name": "agent-skills",
-  "description": "Production-grade Agent Skills for Test Automation — 88 skills, 15+ languages, cloud and local execution",
+  "description": "Production-grade Agent Skills for Test Automation — 89 skills, 15+ languages, cloud and local execution",
   "repository": "https://github.com/LambdaTest/agent-skills",
-  "total_skills": 88,
+  "total_skills": 89,
   "categories": [
     "api-testing",
     "bdd-testing",
@@ -1514,6 +1514,28 @@
           "lowcode-tools-migration-skill/reference/lowcode-tools.md",
           "lowcode-tools-migration-skill/reference/playbook.md",
           "lowcode-tools-migration-skill/reference/testmu-target.md"
+        ]
+      }
+    },
+    {
+      "name": "applitools-migration-skill",
+      "path": "applitools-migration-skill",
+      "description": "Migrate visual testing from Applitools Eyes (Eyes SDKs, Ultrafast Grid, Classic runner, Eyes Storybook, Eyes Images) to TestMu AI SmartUI in any language or framework: Playwright, Cypress, Selenium, WebdriverIO, Puppeteer, TestCafe, Appium, Storybook. Use for @applitools/eyes-*, eyes.open, eyes.check, Target.window, cy.eyesCheckWindow, APPLITOOLS_API_KEY, applitools.config.js, match levels, the Ultrafast Grid or Applitools baselines.",
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Java",
+        "C#",
+        "Ruby"
+      ],
+      "category": "visual-testing",
+      "files": {
+        "skill_md": "applitools-migration-skill/SKILL.md",
+        "reference": [
+          "applitools-migration-skill/reference/applitools.md",
+          "applitools-migration-skill/reference/playbook.md",
+          "applitools-migration-skill/reference/smartui-target.md"
         ]
       }
     },

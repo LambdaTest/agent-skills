@@ -12,7 +12,38 @@
       ]
     },
     {
-      "id": "sma-02",
+      "id": "sma-03",
+      "category": "setup",
+      "query": "Add SmartUI snapshots to my existing Playwright tests",
+      "expected": [
+        "@lambdatest/playwright-driver",
+        "smartuiSnapshot",
+        "npx smartui",
+        "exec"
+      ]
+    },
+    {
+      "id": "sma-04",
+      "category": "setup",
+      "query": "Set up SmartUI visual testing for a list of URLs, I have no test code",
+      "expected": [
+        "config:create-web-static",
+        "capture",
+        "urls.json"
+      ]
+    },
+    {
+      "id": "sma-05",
+      "category": "setup",
+      "query": "Set up SmartUI in my Cypress project",
+      "expected": [
+        "@lambdatest/cypress-driver",
+        "cy.smartuiSnapshot",
+        ".smartui.json"
+      ]
+    },
+    {
+      "id": "sma-06",
       "category": "negative",
       "query": "Write a completely unrelated framework test",
       "expected": [

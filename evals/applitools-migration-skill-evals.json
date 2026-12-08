@@ -1,0 +1,50 @@
+{
+  "skill": "applitools-migration-skill",
+  "evals": [
+    {
+      "id": "apl-01",
+      "category": "basic",
+      "query": "Migrate our Applitools Eyes visual tests to SmartUI",
+      "expected": [
+        "smartui",
+        "smartuiSnapshot",
+        "smartui exec"
+      ]
+    },
+    {
+      "id": "apl-02",
+      "category": "basic",
+      "query": "What is the SmartUI equivalent of an Applitools ignore region?",
+      "expected": [
+        "ignoreDOM"
+      ]
+    },
+    {
+      "id": "apl-03",
+      "category": "basic",
+      "query": "We use the Ultrafast Grid with addBrowser for Chrome and Firefox. How does that move to SmartUI?",
+      "expected": [
+        ".smartui.json",
+        "browsers",
+        "viewports"
+      ]
+    },
+    {
+      "id": "apl-04",
+      "category": "gap",
+      "query": "Convert eyes.check with a layoutRegion and a floatingRegion to SmartUI",
+      "expected": [
+        "TODO(testmu-migration)",
+        "gap"
+      ]
+    },
+    {
+      "id": "apl-05",
+      "category": "negative",
+      "query": "Write a new SmartUI test for the home page from scratch",
+      "expected": [
+        "should NOT activate"
+      ]
+    }
+  ]
+}
