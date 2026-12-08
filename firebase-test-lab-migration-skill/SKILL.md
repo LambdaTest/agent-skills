@@ -14,16 +14,12 @@ description: >
   fastlane actions, test lab in CI YAML, Firebase Test Lab shutdown, or wants
   a migration plan, estimate, PR or checklist for a repo currently on Firebase
   Test Lab, even without the word migrate.
-languages:
-  - Java
-  - Kotlin
-  - Swift
-  - YAML
-category: mobile-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Kotlin, Swift, YAML"
+  category: "mobile-testing"
 ---
 
 # Firebase Test Lab to TestMu AI migration

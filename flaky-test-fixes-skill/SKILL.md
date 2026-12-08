@@ -8,16 +8,12 @@ description: >
   only in the full suite, or when the user says "flaky", "intermittent",
   "works on my machine", "quarantine this test" or asks to add a retry, a
   sleep or a longer timeout.
-languages:
-  - JavaScript
-  - TypeScript
-  - Python
-  - Java
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript, Python, Java"
+  category: "e2e-testing"
 ---
 
 # Flaky test fixes

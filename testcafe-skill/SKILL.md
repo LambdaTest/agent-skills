@@ -3,14 +3,12 @@ name: testcafe-skill
 description: >
   Generates TestCafe automation tests in JavaScript or TypeScript. Supports local
   and TestMu AI cloud. Triggers on: "TestCafe", "test cafe", "fixture/test".
-languages:
-  - JavaScript
-  - TypeScript
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "e2e-testing"
 ---
 
 # TestCafe Automation Skill

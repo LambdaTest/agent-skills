@@ -5,13 +5,12 @@ description: >
   Selenium with automatic waits and fluent API. Use when user mentions "Selenide",
   "$(selector)", "shouldBe(visible)", "Selenide Java". Triggers on: "Selenide",
   "$() selector", "shouldBe", "shouldHave", "Selenide test".
-languages:
-  - Java
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java"
+  category: "e2e-testing"
 ---
 
 # Selenide Automation Skill

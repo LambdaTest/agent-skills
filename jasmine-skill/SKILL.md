@@ -5,14 +5,12 @@ description: >
   async support. Use when user mentions "Jasmine", "jasmine.createSpy",
   "toHaveBeenCalled". Triggers on: "Jasmine", "jasmine test", "createSpy",
   "Jasmine spec".
-languages:
-  - JavaScript
-  - TypeScript
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "unit-testing"
 ---
 
 # Jasmine Testing Skill

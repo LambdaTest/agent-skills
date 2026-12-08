@@ -14,22 +14,12 @@ description: >
   browserstack_executor, Percy, hub.browserstack.com, or wants a migration
   plan, estimate, PR or checklist for a repo currently on BrowserStack, even
   without the word migrate.
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - TypeScript
-  - C#
-  - Ruby
-  - PHP
-  - Kotlin
-  - Swift
-  - YAML
-category: cloud-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, TypeScript, C#, Ruby, PHP, Kotlin, Swift, YAML"
+  category: "cloud-testing"
 ---
 
 # BrowserStack to TestMu AI migration

@@ -6,14 +6,12 @@ description: >
   user mentions "Robot Framework", "*** Test Cases ***", "SeleniumLibrary",
   ".robot file". Triggers on: "Robot Framework", "*** Test Cases ***",
   ".robot", "SeleniumLibrary", "keyword-driven test".
-languages:
-  - Python
-  - Robot Framework
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Python, Robot Framework"
+  category: "e2e-testing"
 ---
 
 # Robot Framework Skill

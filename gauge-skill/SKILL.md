@@ -6,17 +6,12 @@ description: >
   Use when user mentions "Gauge", "spec file", "## Scenario", "step
   implementation". Triggers on: "Gauge", "Gauge spec", "Gauge framework",
   "ThoughtWorks test".
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - Ruby
-  - C#
-category: bdd-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, Ruby, C#"
+  category: "bdd-testing"
 ---
 
 # Gauge Automation Skill

@@ -5,13 +5,12 @@ description: >
   implementations. Use when user mentions "Behave", "Python BDD", "Python
   Gherkin". Triggers on: "Behave", "Python BDD", "behave test", "Python
   feature file".
-languages:
-  - Python
-category: bdd-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Python"
+  category: "bdd-testing"
 ---
 
 # Behave BDD Skill

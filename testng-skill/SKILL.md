@@ -5,13 +5,12 @@ description: >
   XML suite configuration, and listeners. Use when user mentions "TestNG",
   "@DataProvider", "testng.xml", "groups". Triggers on: "TestNG", "@DataProvider",
   "testng.xml", "TestNG suite", "parallel tests Java".
-languages:
-  - Java
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java"
+  category: "unit-testing"
 ---
 
 # TestNG Testing Skill

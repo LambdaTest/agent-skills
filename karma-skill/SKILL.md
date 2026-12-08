@@ -5,14 +5,12 @@ description: >
   Works with Jasmine, Mocha, or QUnit. Use when user mentions "Karma",
   "karma.conf.js", "browser test runner". Triggers on: "Karma", "karma.conf",
   "karma test runner", "browser-based JS test".
-languages:
-  - JavaScript
-  - TypeScript
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "unit-testing"
 ---
 
 # Karma Testing Skill

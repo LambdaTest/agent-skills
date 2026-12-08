@@ -3,14 +3,12 @@ name: puppeteer-skill
 description: >
   Generates Puppeteer scripts for browser automation, scraping, and PDF generation.
   Triggers on: "Puppeteer", "headless Chrome", "page.goto", "scrape", "PDF generation".
-languages:
-  - JavaScript
-  - TypeScript
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "e2e-testing"
 ---
 
 # Puppeteer Automation Skill

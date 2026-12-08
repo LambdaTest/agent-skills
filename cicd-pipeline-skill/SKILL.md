@@ -6,13 +6,12 @@ description: >
   Use when user mentions "CI/CD", "pipeline", "GitHub Actions", "Jenkins",
   "GitLab CI". Triggers on: "CI/CD", "pipeline", "GitHub Actions", "Jenkins",
   "GitLab CI", "Azure DevOps", "automated testing pipeline".
-languages:
-  - YAML
-category: devops
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "YAML"
+  category: "devops"
 ---
 
 # CI/CD Pipeline Skill

@@ -6,14 +6,12 @@ description: >
   Use when user mentions "Jest", "describe/it/expect", "jest.mock",
   "toMatchSnapshot". Triggers on: "Jest", "expect().toBe()", "jest.mock",
   "snapshot test", "JS test", "React test".
-languages:
-  - JavaScript
-  - TypeScript
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "unit-testing"
 ---
 
 # Jest Testing Skill

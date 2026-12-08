@@ -9,17 +9,12 @@ description: >
   "convert", "port", "selenium to playwright", "playwright to selenium",
   "puppeteer to playwright", "cypress to playwright", "rewrite tests in",
   "switch from [framework] to [framework]".
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - TypeScript
-  - C#
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, TypeScript, C#"
+  category: "e2e-testing"
 ---
 
 # Test Framework Migration Skill

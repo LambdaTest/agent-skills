@@ -14,16 +14,12 @@ description: >
   Testim, testim-cli, Momentic, momentic run, QA Wolf, qawolf, or wants a
   migration plan, estimate, PR or checklist for a repo currently on low-code
   and managed test tools, even without the word migrate.
-languages:
-  - JavaScript
-  - TypeScript
-  - Java
-  - YAML
-category: cloud-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript, Java, YAML"
+  category: "cloud-testing"
 ---
 
 # Low-code and managed test tools to TestMu AI migration

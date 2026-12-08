@@ -6,13 +6,12 @@ description: >
   Use when user mentions "Flutter", "widget test", "WidgetTester", "testWidgets",
   "flutter_test", "integration_test". Triggers on: "Flutter", "widget test",
   "Dart test", "testWidgets", "WidgetTester", "golden test".
-languages:
-  - Dart
-category: mobile-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Dart"
+  category: "mobile-testing"
 ---
 
 # Flutter Testing Skill

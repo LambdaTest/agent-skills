@@ -9,17 +9,12 @@ description: >
   tests, mock APIs, or do visual regression. Triggers on: "Playwright",
   "E2E test", "browser test", "run on cloud", "cross-browser", "TestMu",
   "LambdaTest", "test my app", "test on mobile", "real device".
-languages:
-  - JavaScript
-  - TypeScript
-  - Python
-  - Java
-  - C#
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript, Python, Java, C#"
+  category: "e2e-testing"
 ---
 
 # Playwright Test Automation

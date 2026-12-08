@@ -5,16 +5,12 @@ description: >
   in Java, JavaScript, or Ruby. Use when user mentions "Cucumber", "Gherkin",
   "Feature/Scenario", "Given/When/Then", "BDD". Triggers on: "Cucumber",
   "Gherkin", "BDD", "Feature file", "Given/When/Then", "step definitions".
-languages:
-  - Java
-  - JavaScript
-  - Ruby
-  - TypeScript
-category: bdd-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, JavaScript, Ruby, TypeScript"
+  category: "bdd-testing"
 ---
 
 # Cucumber BDD Skill

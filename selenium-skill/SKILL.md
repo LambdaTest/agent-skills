@@ -8,17 +8,12 @@ description: >
   tests on Selenium Grid, or mentions "Selenium", "WebDriver", "RemoteWebDriver",
   "ChromeDriver", "GeckoDriver". Triggers on: "Selenium", "WebDriver",
   "browser automation", "Selenium Grid", "cross-browser", "TestMu", "LambdaTest".
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - C#
-  - Ruby
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, C#, Ruby"
+  category: "e2e-testing"
 ---
 
 # Selenium Automation Skill

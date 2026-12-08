@@ -5,13 +5,12 @@ description: >
   let/before hooks, and mocking. Use when user mentions "RSpec", "describe do",
   "expect().to", "Ruby test". Triggers on: "RSpec", "expect().to eq()",
   "describe do", "Ruby test", "spec file".
-languages:
-  - Ruby
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Ruby"
+  category: "unit-testing"
 ---
 
 # RSpec Testing Skill

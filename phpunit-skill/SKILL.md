@@ -5,13 +5,12 @@ description: >
   and test doubles. Use when user mentions "PHPUnit", "TestCase", "assertEquals",
   "PHP test". Triggers on: "PHPUnit", "TestCase PHP", "assertEquals PHP",
   "PHP unit test".
-languages:
-  - PHP
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "PHP"
+  category: "unit-testing"
 ---
 
 # PHPUnit Testing Skill

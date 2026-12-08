@@ -5,13 +5,12 @@ description: >
   Use when user mentions "MSTest", "[TestMethod]", "[TestClass]",
   "Assert.AreEqual". Triggers on: "MSTest", "[TestMethod]", "[TestClass]",
   "Microsoft test framework".
-languages:
-  - C#
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "C#"
+  category: "unit-testing"
 ---
 
 # MSTest Testing Skill

@@ -5,13 +5,12 @@ description: >
   setUp/tearDown, and assertion methods. Use when user mentions "unittest",
   "TestCase", "self.assertEqual", "Python unittest". Triggers on: "unittest",
   "TestCase", "self.assertEqual", "Python unittest" (not pytest).
-languages:
-  - Python
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Python"
+  category: "unit-testing"
 ---
 
 # Python unittest Skill

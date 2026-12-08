@@ -5,13 +5,12 @@ description: >
   parameterized tests, setup/teardown, and Moq mocking. Use when user mentions
   "NUnit", "[TestFixture]", "[Test]", "Assert.That", "C# unit test". Triggers on:
   "NUnit", "[Test]", "Assert.That", "C# test", "NUnit3".
-languages:
-  - C#
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "C#"
+  category: "unit-testing"
 ---
 
 # NUnit 3 Testing Skill

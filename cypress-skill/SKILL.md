@@ -6,14 +6,12 @@ description: >
   the user asks to write Cypress tests, set up Cypress, test with cy commands,
   or mentions "Cypress", "cy.visit", "cy.get", "cy.intercept". Triggers on:
   "Cypress", "cy.", "component test", "E2E test", "TestMu", "LambdaTest".
-languages:
-  - JavaScript
-  - TypeScript
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "e2e-testing"
 ---
 
 # Cypress Automation Skill

@@ -5,13 +5,12 @@ description: >
   and Cucumber integration. Use when user mentions "Serenity", "Screenplay",
   "@Steps", "Serenity BDD". Triggers on: "Serenity BDD", "Screenplay pattern",
   "@Steps", "Serenity report".
-languages:
-  - Java
-category: bdd-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java"
+  category: "bdd-testing"
 ---
 
 # Serenity BDD Skill

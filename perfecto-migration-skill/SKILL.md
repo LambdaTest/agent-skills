@@ -13,17 +13,12 @@ description: >
   PRIVATE: app locators, perfectoconnect, or wants a migration plan, estimate,
   PR or checklist for a repo currently on Perfecto, even without the word
   migrate.
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - C#
-  - Ruby
-category: cloud-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, C#, Ruby"
+  category: "cloud-testing"
 ---
 
 # Perfecto to TestMu AI migration

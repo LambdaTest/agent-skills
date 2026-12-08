@@ -13,16 +13,12 @@ description: >
   deviceQuery, SEETEST_IO_ACCESS_KEY, cloud: app values, seetest:client,
   reportUrl, or wants a migration plan, estimate, PR or checklist for a repo
   currently on Digital.ai Continuous Testing, even without the word migrate.
-languages:
-  - Java
-  - Python
-  - JavaScript
-  - C#
-category: mobile-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Java, Python, JavaScript, C#"
+  category: "mobile-testing"
 ---
 
 # Digital.ai Continuous Testing to TestMu AI migration

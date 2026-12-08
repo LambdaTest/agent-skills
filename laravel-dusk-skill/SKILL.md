@@ -5,13 +5,12 @@ description: >
   Laravel apps. Use when user mentions "Dusk", "Laravel Dusk", "$browser->visit",
   "DuskTestCase". Triggers on: "Laravel Dusk", "Dusk test", "$browser->visit",
   "DuskTestCase".
-languages:
-  - PHP
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "PHP"
+  category: "e2e-testing"
 ---
 
 # Laravel Dusk Skill

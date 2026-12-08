@@ -5,13 +5,12 @@ description: >
   markers, mocking, and conftest patterns. Use when user mentions "pytest",
   "conftest", "@pytest.fixture", "@pytest.mark", "Python test". Triggers on:
   "pytest", "conftest", "Python test", "parametrize", "Python unit test".
-languages:
-  - Python
-category: unit-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "Python"
+  category: "unit-testing"
 ---
 
 # Pytest Testing Skill

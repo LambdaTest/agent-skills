@@ -5,13 +5,12 @@ description: >
   testing. BDD-style with Actor pattern. Use when user mentions "Codeception",
   "$I->amOnPage", "$I->see", "Cest". Triggers on: "Codeception", "$I->amOnPage",
   "AcceptanceTester", "Codeception PHP", "Cest".
-languages:
-  - PHP
-category: e2e-testing
 license: MIT
 metadata:
   author: TestMu AI
   version: "1.0"
+  languages: "PHP"
+  category: "e2e-testing"
 ---
 
 # Codeception Testing Skill
