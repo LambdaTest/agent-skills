@@ -1,5 +1,5 @@
 ---
-name: api-fetcher-specific-domains
+name: popular-api-fetcher
 description: >
   Provides real-world API endpoint examples and specifications from well-known platforms and domain-specific
   systems. Use whenever the user asks about APIs for a specific well-known service, wants to integrate with

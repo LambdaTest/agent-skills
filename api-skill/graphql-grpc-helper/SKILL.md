@@ -1,5 +1,5 @@
 ---
-name: api-graphql-grpc
+name: graphql-grpc-helper
 description: >
   Designs GraphQL schemas, resolvers, query/mutation/subscription patterns, and protobuf definitions for gRPC
   services. Use whenever the user asks about GraphQL, "design a GraphQL schema", "write mutations for",

@@ -1,5 +1,5 @@
 ---
-name: api-ai-augmented
+name: ai-based-api
 description: >
   Designs AI-powered API features, LLM tool/function definitions, MCP server tool schemas, natural language
   to API conversion, and agentic API workflows. Use whenever the user asks about "AI calling my API",

@@ -1,5 +1,5 @@
 ---
-name: postman-test-script-generator
+name: postman-testcase-generator
 description: >
   Write Postman test scripts (JavaScript) for pre-request logic and post-response assertions,
   and embed them directly into a Postman collection. Use this skill whenever the user wants

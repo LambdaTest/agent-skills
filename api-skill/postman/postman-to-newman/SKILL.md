@@ -1,5 +1,5 @@
 ---
-name: postman-newman-automation
+name: postman-to-newman
 description: >
   Generate Newman CLI commands, configuration files, Jenkins pipeline scripts, and shell
   automation for running Postman collections in CI/CD or local environments. Use this skill

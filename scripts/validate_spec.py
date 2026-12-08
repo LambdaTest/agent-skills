@@ -6,7 +6,7 @@ string-to-string map, allowed-tools as a string.
 
 Usage: python3 scripts/validate_spec.py [ROOT]   (exit 1 if any skill fails)
 
-Covers the top-level skill folders that the plugin marketplaces install from.
+Covers every SKILL.md in the repo, including the nested api-skill collection.
 Skills in KNOWN_EXCEPTIONS are reported but don't fail the run; remove an entry
 once its skill is fixed.
 """
@@ -60,7 +60,7 @@ def check(path: Path) -> list[str]:
 
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
-    files = sorted(root.glob("*/SKILL.md"))
+    files = sorted(f for f in root.glob("**/SKILL.md") if ".git" not in f.parts)
     failed = known = 0
     for f in files:
         errs = check(f)

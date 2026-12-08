@@ -1,5 +1,5 @@
 ---
-name: api-integration
+name: api-integration-helper
 description: >
   Designs event-driven architectures, webhook systems, API chaining flows, ETL pipelines, and integration patterns
   between services. Use whenever the user asks about webhooks, event streaming, API composition, connecting two or

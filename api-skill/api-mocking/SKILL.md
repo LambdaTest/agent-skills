@@ -1,5 +1,5 @@
 ---
-name: api-mock-helper
+name: api-mocking
 description: >
   Produces mock server definitions, sandbox environment specs, API stub configurations, and fixture data for
   any API. Use whenever the user asks about mocking an API, creating a sandbox, "fake server", WireMock stubs,

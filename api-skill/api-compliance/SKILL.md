@@ -1,5 +1,5 @@
 ---
-name: api-compliance-checker
+name: api-compliance
 description: >
   Designs GDPR-compliant API patterns, PCI-DSS field handling, SOC2 audit log schemas, HIPAA data endpoints,
   and regulatory compliance checklists for any API. Use whenever the user asks about GDPR, data privacy,

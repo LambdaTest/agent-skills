@@ -131,7 +131,7 @@
     },
     {
       "name": "testmu-agent-testing",
-      "description": "Agent skills for testing AI agents you build: a coverage checklist for agent tests.",
+      "description": "Agent skills for testing AI agents you build: Rook runs and grades agents; a coverage checklist for agent tests.",
       "source": "./",
       "strict": false,
       "category": "testing",
@@ -139,6 +139,7 @@
       "homepage": "https://agentskillsforall.com/",
       "repository": "https://github.com/LambdaTest/agent-skills",
       "skills": [
+        "./rook-skill",
         "./agent-testing-checks-skill"
       ]
     },
