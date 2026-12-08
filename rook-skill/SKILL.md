@@ -51,7 +51,7 @@ Use the next command needed by the current state:
 | Select an agent | `rook agent use <id>` |
 | Generate scenarios | `rook generate --json` |
 | Create/test a profile | `rook profile add <name> --from <file>` or `--command '<argv>'`; then `rook profile test --goal "<reply-only goal>"` |
-| Run | `rook sync --yes` before `rook run --json`, or `rook run --test --json` for a local result |
+| Run | `rook sync --yes` before `rook run --json`, or `rook run --local --json` for a local result |
 | Read results | `rook report <run-id> --json` |
 
 Choose the profile's transport and command from the target's source or the
