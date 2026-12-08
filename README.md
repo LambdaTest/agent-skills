@@ -66,15 +66,21 @@ npx agentskillsforall list https://github.com/LambdaTest/agent-skills.git
 
 ```bash
 /plugin marketplace add LambdaTest/agent-skills
-/plugin install testmu-web-e2e@testmu-agent-skills        # Playwright, Selenium, Cypress, WebdriverIO and 13 more
-/plugin install testmu-mobile@testmu-agent-skills         # Appium, Espresso, XCUITest, Flutter, Detox
-/plugin install testmu-unit@testmu-agent-skills           # Jest, Vitest, pytest, JUnit 5, TestNG and more
-/plugin install testmu-bdd@testmu-agent-skills            # Cucumber, SpecFlow, Behave, Behat and more
-/plugin install testmu-practices@testmu-agent-skills      # Flaky test fixes, framework migration, CI/CD
-/plugin install testmu-cloud@testmu-agent-skills          # HyperExecute, SmartUI, accessibility
-/plugin install testmu-agent-testing@testmu-agent-skills  # Coverage checklist for testing AI agents
-/plugin install testmu-migrations@testmu-agent-skills     # Move suites from other testing clouds to TestMu AI
+/plugin install testmu-web-e2e@testmu-agent-skills
 ```
+
+| Plugin | Skills for |
+|---|---|
+| `testmu-web-e2e` | Playwright, Selenium, Cypress, WebdriverIO and 13 more browser E2E frameworks |
+| `testmu-mobile` | Appium, Espresso, XCUITest, Flutter, Detox |
+| `testmu-unit` | Jest, Vitest, pytest, JUnit 5, TestNG and 10 more |
+| `testmu-bdd` | Cucumber, SpecFlow, Behave, Behat and 4 more |
+| `testmu-practices` | Flaky test fixes, framework migration, CI/CD pipelines |
+| `testmu-cloud` | HyperExecute, SmartUI, accessibility |
+| `testmu-agent-testing` | Coverage checklist for testing AI agents |
+| `testmu-migrations` | Moving suites from other testing clouds to TestMu AI |
+
+Install any of them the same way: `/plugin install <plugin>@testmu-agent-skills`.
 
 On Claude Code 2.1.275 or later, one line does both steps: `/plugin install testmu-web-e2e --marketplace LambdaTest/agent-skills`.
 

@@ -131,7 +131,7 @@
     },
     {
       "name": "testmu-agent-testing",
-      "description": "Agent skills for testing AI agents you build: a coverage checklist for agent tests. (The Rook skill joins this pack once its licence is confirmed.)",
+      "description": "Agent skills for testing AI agents you build: a coverage checklist for agent tests.",
       "source": "./",
       "strict": false,
       "category": "testing",
