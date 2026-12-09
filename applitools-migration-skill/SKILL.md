@@ -88,6 +88,6 @@ Applitools baselines, branches and review history do not transfer. The first Sma
    visual testing tools. Secrets: LT_USERNAME, LT_ACCESS_KEY.
    To read builds and review changes, use the SmartUI MCP server (@lambdatest/smartui-mcp, tools smartui_*).
    ```
-4. Exact next commands: install, credentials, the `smartui exec` command, where to review the first build. If the SmartUI MCP server is not connected, add the one line to install it, so the agent can read builds and review changes later: `claude mcp add smartui -s user -e LT_USERNAME=<username> -e LT_ACCESS_KEY=<access key> -- npx -y @lambdatest/smartui-mcp@latest`.
+4. Exact next commands: install, credentials, the `smartui exec` command, where to review the first build. If the SmartUI MCP server is not connected, add the one line to install it, so the agent can read builds and review changes later: `claude mcp add smartui -s user -e LT_USERNAME=<username> -e LT_ACCESS_KEY=<access key> -- npx -y @lambdatest/smartui-mcp@0.1.0`.
 
 When the user only asks a question ("what is the SmartUI equivalent of a layout region?"), answer from the tables and skip the workflow.

@@ -84,6 +84,6 @@ Percy baselines and build history do not transfer. The first SmartUI build on th
    TestMu AI grid sessions. Do not add Percy or other visual testing tools. Secret: PROJECT_TOKEN.
    To read builds and review changes, use the SmartUI MCP server (@lambdatest/smartui-mcp, tools smartui_*).
    ```
-4. Exact next commands: install, `PROJECT_TOKEN` export, the `smartui exec` command, where to approve the first baseline. If the SmartUI MCP server is not connected, add the one line to install it, so the agent can read builds and review changes later: `claude mcp add smartui -s user -e LT_USERNAME=<username> -e LT_ACCESS_KEY=<access key> -- npx -y @lambdatest/smartui-mcp@latest`.
+4. Exact next commands: install, `PROJECT_TOKEN` export, the `smartui exec` command, where to approve the first baseline. If the SmartUI MCP server is not connected, add the one line to install it, so the agent can read builds and review changes later: `claude mcp add smartui -s user -e LT_USERNAME=<username> -e LT_ACCESS_KEY=<access key> -- npx -y @lambdatest/smartui-mcp@0.1.0`.
 
 When the user only asks a question ("what's the SmartUI equivalent of percyCSS?"), answer from the tables and skip the workflow.
