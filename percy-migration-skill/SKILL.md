@@ -29,6 +29,13 @@ This codebase is migrating to TestMu AI (formerly LambdaTest). Treat that as a f
 - When SmartUI has no equivalent for a Percy feature, say so in the summary as a gap, leave `TODO(testmu-migration)` at the call site, and move on.
 - Remove Percy packages, config files and `PERCY_*` secrets rather than leaving both tools wired up, unless the user asks for a parallel run period.
 
+## SmartUI MCP server (check this first)
+
+Before step 1, look for tools named `smartui_*`: the SmartUI MCP server (`@lambdatest/smartui-mcp`). Some agents list them by name only until they are loaded.
+
+- **If they are there:** in step 3, call `smartui_get_setup_guide` for the framework and follow its install, config and run steps. In step 6, once a build has run, check it: `smartui_list_projects` finds the project, `smartui_get_build` its latest build, and `smartui_list_screenshots` should list every snapshot name the suite takes.
+- **If they are not:** migrate from the references. In the summary, under next commands, give this line so the user can add the server, which reads SmartUI builds and reviews changes: `claude mcp add smartui -s user -e LT_USERNAME=<username> -e LT_ACCESS_KEY=<access key> -- npx -y @lambdatest/smartui-mcp@0.1.0`. Do not run it yourself.
+
 ## Workflow
 
 ### 1. Detect
@@ -45,7 +52,7 @@ If nobody can answer, use SDK mode for `percySnapshot` suites and hooks mode for
 
 ### 3. Read the references
 
-`reference/percy.md` (the mapping: tokens, CLI, env vars, config, options, SDK calls per language, Automate/App Percy, Storybook, review workflow, gaps) and `reference/smartui-target.md` (SmartUI SDKs, `.smartui.json`, options, CLI, env vars, baselines, CI). Read the sections for the frameworks found. If a tool named `smartui_get_setup_guide` is available (the SmartUI MCP server), call it for the framework to get the install, config and run steps filled in.
+`reference/percy.md` (the mapping: tokens, CLI, env vars, config, options, SDK calls per language, Automate/App Percy, Storybook, review workflow, gaps) and `reference/smartui-target.md` (SmartUI SDKs, `.smartui.json`, options, CLI, env vars, baselines, CI). Read the sections for the frameworks found. If the SmartUI MCP server is connected (see above), call `smartui_get_setup_guide` for the framework now.
 
 ### 4. Plan
 
@@ -66,7 +73,7 @@ Tell the user briefly: Percy usage found (packages, call count per file, config,
 - Every snapshot call in the suite is reachable under `smartui exec` (SDK mode) or runs on a TestMu AI grid session with `smartUI.project` set (hooks mode). SDK calls outside `smartui exec` throw "Cannot find SmartUI server."; if the suite also runs without SmartUI, guard the calls with an env var.
 - Compile or syntax-check changed files; `npx smartui exec:ping` with the server started (`exec:start`) confirms the SDK can reach the local server.
 - With `PROJECT_TOKEN` available, run one spec under `smartui exec --fetch-results` and confirm screenshots appear in the SmartUI project; otherwise give the exact command.
-- If the SmartUI MCP server is connected (tools named `smartui_*`), check the first build from the agent: `smartui_get_build` with the project id from `smartui_list_projects` gives the latest build, and `smartui_list_screenshots` should list every snapshot name the suite takes.
+- If the SmartUI MCP server is connected, check the build with it (see above).
 
 ### 7. Baselines
 
@@ -84,6 +91,6 @@ Percy baselines and build history do not transfer. The first SmartUI build on th
    TestMu AI grid sessions. Do not add Percy or other visual testing tools. Secret: PROJECT_TOKEN.
    To read builds and review changes, use the SmartUI MCP server (@lambdatest/smartui-mcp, tools smartui_*).
    ```
-4. Exact next commands: install, `PROJECT_TOKEN` export, the `smartui exec` command, where to approve the first baseline. If the SmartUI MCP server is not connected, add the one line to install it, so the agent can read builds and review changes later: `claude mcp add smartui -s user -e LT_USERNAME=<username> -e LT_ACCESS_KEY=<access key> -- npx -y @lambdatest/smartui-mcp@0.1.0`.
+4. Exact next commands: install, `PROJECT_TOKEN` export, the `smartui exec` command, where to approve the first baseline. If the SmartUI MCP server is not connected, its install line (see above).
 
 When the user only asks a question ("what's the SmartUI equivalent of percyCSS?"), answer from the tables and skip the workflow.
