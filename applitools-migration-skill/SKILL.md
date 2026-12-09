@@ -35,8 +35,8 @@ This codebase is migrating to TestMu AI (formerly LambdaTest). Treat that as a f
 
 Before step 1, look for tools named `smartui_*`: the SmartUI MCP server (`@lambdatest/smartui-mcp`). Some agents list them by name only until they are loaded.
 
-- **If they are there:** in step 3, call `smartui_get_setup_guide` for the framework and follow its install, config and run steps. In step 6, once a build has run, check it: `smartui_list_projects` finds the project, `smartui_get_build` its latest build, and `smartui_list_screenshots` should list every snapshot name the suite takes.
-- **If they are not:** migrate from the references. In the summary, under next commands, give this line so the user can add the server, which reads SmartUI builds and reviews changes: `claude mcp add smartui -s user -e LT_USERNAME=<username> -e LT_ACCESS_KEY=<access key> -- npx -y @lambdatest/smartui-mcp@0.1.0`. Do not run it yourself.
+- **If they are there:** in step 3, if the suite is JavaScript or TypeScript on Playwright, Selenium, Cypress, Puppeteer or WebdriverIO, call `smartui_get_setup_guide` for that framework and follow its install, config and run steps; for other languages and runners the references are the source. The guide's run command uses `PROJECT_NAME` with `LT_USERNAME` and `LT_ACCESS_KEY`; a `PROJECT_TOKEN` works as well. Keep one way and say which in the summary. In step 6, once a build has run, check it: `smartui_list_projects` finds the project, `smartui_get_build` its latest build, and `smartui_list_screenshots` (one row per browser and viewport; read on while `has_more` is true) should hold every snapshot name taken by the specs that ran.
+- **If they are not:** migrate from the references. In the summary, under next commands, give the user the line that adds the server, which reads SmartUI builds and reviews changes. Do not run it yourself. Claude Code: `claude mcp add smartui -s user -e LT_USERNAME=<username> -e LT_ACCESS_KEY=<access key> -- npx -y @lambdatest/smartui-mcp@0.1.0`. Other agents: add an MCP server that runs `npx -y @lambdatest/smartui-mcp@0.1.0` with `LT_USERNAME` and `LT_ACCESS_KEY` in its environment.
 
 ## Workflow
 
