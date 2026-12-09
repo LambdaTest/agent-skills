@@ -138,6 +138,12 @@ These skills migrate an existing suite from another testing cloud or tool to Tes
 npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill browserstack-migration-skill
 ```
 
+The Percy and Applitools skills work with the SmartUI MCP server (`@lambdatest/smartui-mcp`) when it is connected: they use it for the setup steps and to check the first SmartUI build, and the agent can then read builds and review changes. Add it to Claude Code with:
+
+```bash
+claude mcp add smartui -s user -e LT_USERNAME=<username> -e LT_ACCESS_KEY=<access key> -- npx -y @lambdatest/smartui-mcp@latest
+```
+
 Then ask: "Migrate this repo from BrowserStack to TestMu AI" or "Move our Sauce Labs suite to HyperExecute".
 
 ## Testing Best Practices Skills

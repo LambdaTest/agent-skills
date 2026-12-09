@@ -70,6 +70,7 @@ Tell the user briefly: Eyes usage found (packages, checkpoints per file, runner 
 - Every snapshot call is reachable under `smartui exec`. Outside it the call fails with "Cannot find SmartUI server."
 - Compile or syntax-check the changed files.
 - With credentials available, run one spec under `smartui exec` and confirm the screenshots appear in the SmartUI project; otherwise give the exact command.
+- If the SmartUI MCP server is connected (tools named `smartui_*`), check the first build from the agent: `smartui_get_build` with the project id from `smartui_list_projects` gives the latest build, and `smartui_list_screenshots` should list every snapshot name the suite takes.
 
 ### 7. Baselines
 
@@ -85,7 +86,8 @@ Applitools baselines, branches and review history do not transfer. The first Sma
    This codebase uses TestMu AI SmartUI for visual regression (migrated from Applitools Eyes). Use SmartUI snapshot
    calls under `npx smartui exec`. Snapshot names are unique across the project. Do not add Applitools or other
    visual testing tools. Secrets: LT_USERNAME, LT_ACCESS_KEY.
+   To read builds and review changes, use the SmartUI MCP server (@lambdatest/smartui-mcp, tools smartui_*).
    ```
-4. Exact next commands: install, credentials, the `smartui exec` command, where to review the first build.
+4. Exact next commands: install, credentials, the `smartui exec` command, where to review the first build. If the SmartUI MCP server is not connected, add the one line to install it, so the agent can read builds and review changes later: `claude mcp add smartui -s user -e LT_USERNAME=<username> -e LT_ACCESS_KEY=<access key> -- npx -y @lambdatest/smartui-mcp@latest`.
 
 When the user only asks a question ("what is the SmartUI equivalent of a layout region?"), answer from the tables and skip the workflow.
