@@ -168,6 +168,16 @@ npx @testmuai/rook-skill
 
 Requires Node.js 22+. The skill source, references and a user guide live in the [Rook repository](https://github.com/LambdaTest/rook#for-ai-coding-agents-reading-this); the [Agent Skills documentation](https://www.testmuai.com/support/docs/agent-skills/) lists it alongside the framework skills above.
 
+## TestMu Embody: Skills for Leasing Real Machines
+
+[TestMu Embody](https://www.testmuai.com/embody/) gives agents real machines over one MCP server: macOS with Xcode, the iOS Simulator, a Linux desktop, an Android emulator, real Android phones and real iPhones. `embody-skill` teaches the lease, look, act, verify and release loop, and `embody-browser-skill` covers cloud Chrome over CDP.
+
+```bash
+npx @testmuai/embody
+```
+
+That adds the MCP server to Claude Code, Cursor, VS Code, Codex CLI and Gemini CLI and installs both skills. The skill source lives in the [TestMu Embody repository](https://github.com/LambdaTest/embody), and the copies here track it.
+
 ## Contributions
 
 Contributions are welcome. Open an issue to discuss your idea before submitting a pull request. When reporting bugs, include your Node.js version, OS, and npm version.
