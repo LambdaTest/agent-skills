@@ -2,7 +2,7 @@
 // Looks at a project and reports which real-device route fits it. Read-only, no network.
 //   node detect.mjs [project-dir]      prints JSON
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const SKIP = new Set([".git", "node_modules", ".gradle", "Pods", "DerivedData", ".dart_tool", "venv", ".venv", "__pycache__", "target", ".idea", "vendor"]);
@@ -21,10 +21,10 @@ export function walk(root) {
       const p = join(dir, e.name);
       if (e.isDirectory()) {
         if (SKIP.has(e.name)) continue;
-        dirs.push(relative(root, p));
+        dirs.push(relative(root, p).split(sep).join("/"));
         // An .xcodeproj is a folder; list it but don't descend.
         if (!e.name.endsWith(".xcodeproj") && !e.name.endsWith(".xcworkspace")) stack.push(p);
-      } else if (e.isFile()) files.push(relative(root, p));
+      } else if (e.isFile()) files.push(relative(root, p).split(sep).join("/"));
     }
   }
   return { files, dirs };

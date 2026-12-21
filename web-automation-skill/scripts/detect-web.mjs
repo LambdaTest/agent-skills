@@ -2,7 +2,7 @@
 // Looks at a project and reports which web automation setup it has and how to move it to TestMu AI.
 // Read-only, no network.   node detect-web.mjs [project-dir]   prints JSON
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative } from "node:path";
+import { join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const SKIP = new Set([".git", "node_modules", "venv", ".venv", "__pycache__", "target", "build", "dist", ".idea", "vendor", "bin", "obj", "playwright-report", "test-results", "coverage"]);
@@ -18,7 +18,7 @@ export function walk(root) {
     for (const e of entries) {
       const p = join(dir, e.name);
       if (e.isDirectory()) { if (!SKIP.has(e.name)) stack.push(p); }
-      else if (e.isFile()) files.push(relative(root, p));
+      else if (e.isFile()) files.push(relative(root, p).split(sep).join("/"));
     }
   }
   return files;
