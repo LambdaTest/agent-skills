@@ -1,0 +1,255 @@
+#!/usr/bin/env node
+// TestMu AI (formerly LambdaTest) Real Device Cloud helper. Node 18+, no dependencies.
+// Reads LT_USERNAME and LT_ACCESS_KEY from the environment and never prints the key.
+// Set LT_REGION=eu to use the EU data centre endpoints.
+//
+//   node lt.mjs check
+//   node lt.mjs devices [--os android|ios] [--region us|eu|ap] [--grep <text>] [--json]
+//   node lt.mjs apps [--os android|ios]
+//   node lt.mjs upload-app <file|https-url> [--name <name>] [--custom-id <id>] [--team]
+//   node lt.mjs upload-framework <file> --type espresso-android|xcuit-ios|flutter-android|flutter-ios [--name <name>]
+//   node lt.mjs run <espresso|xcui|flutter-android|flutter-ios> --suite lt://... [--app lt://...]
+//        --device "Pixel 8-14" [--device ...] [--build <name>] [--tunnel <tunnelName>] [--set key=value ...]
+//   node lt.mjs build <build_id> [--framework]
+//   node lt.mjs sessions --build <build_id>
+//   node lt.mjs session <session_id> [--log command|appium|network|devicelog]
+import * as fs from "node:fs";
+import { readFile, stat } from "node:fs/promises";
+import { basename } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const EU = (process.env.LT_REGION || "").toLowerCase() === "eu";
+const host = (name) => `https://${EU ? "eu-" : ""}${name}.lambdatest.com`;
+export const URLS = {
+  manual: host("manual-api"),
+  mobile: `${host("mobile-api")}/mobile-automation/api/v1`,
+  framework: `${host("mobile-api")}/framework/v1`,
+  dashboard: "https://appautomation.lambdatest.com/build",
+};
+export const FRAMEWORK_RUNS = {
+  espresso: { path: "espresso/build", needsApp: true },
+  xcui: { path: "xcui/build", needsApp: true },
+  "flutter-android": { path: "flutter/android/build", needsApp: true },
+  "flutter-ios": { path: "flutter/ios/build", needsApp: false },
+};
+export const UPLOAD_TYPES = ["espresso-android", "xcuit-ios", "flutter-android", "flutter-ios"];
+
+export function parseArgs(argv) {
+  const out = { _: [], device: [], set: [] };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (!a.startsWith("--")) { out._.push(a); continue; }
+    const key = a.slice(2);
+    const next = argv[i + 1];
+    const flag = next === undefined || next.startsWith("--");
+    const value = flag ? true : (i++, next);
+    if (Array.isArray(out[key])) out[key].push(value);
+    else out[key] = value;
+  }
+  return out;
+}
+
+function fail(message, code = 1) {
+  console.error(`error: ${message}`);
+  process.exit(code);
+}
+
+function auth() {
+  const user = process.env.LT_USERNAME;
+  const key = process.env.LT_ACCESS_KEY;
+  if (!user || !key) {
+    fail("LT_USERNAME and LT_ACCESS_KEY are not set. Get them at https://accounts.lambdatest.com/security and export them in your shell (never paste the key into chat or commit it).", 2);
+  }
+  return "Basic " + Buffer.from(`${user}:${key}`).toString("base64");
+}
+
+async function call(method, url, { json, form } = {}) {
+  const headers = { Authorization: auth() };
+  let body;
+  if (json) { headers["Content-Type"] = "application/json"; body = JSON.stringify(json); }
+  if (form) body = form;
+  const res = await fetch(url, { method, headers, body });
+  const text = await res.text();
+  let data;
+  try { data = JSON.parse(text); } catch { data = text; }
+  if (!res.ok) {
+    const hint = res.status === 401 ? " (check LT_USERNAME / LT_ACCESS_KEY)" : "";
+    fail(`${method} ${url.split("?")[0]} -> HTTP ${res.status}${hint}\n${typeof data === "string" ? data.slice(0, 800) : JSON.stringify(data, null, 2).slice(0, 800)}`);
+  }
+  return data;
+}
+
+const print = (data) => console.log(typeof data === "string" ? data : JSON.stringify(data, null, 2));
+
+// The device list format is not documented in detail, so flatten whatever comes back into "Name-Version" strings.
+export function flattenDevices(data, os) {
+  const rows = [];
+  const walk = (node, platform) => {
+    if (Array.isArray(node)) return node.forEach((n) => walk(n, platform));
+    if (!node || typeof node !== "object") return;
+    const name = node.deviceName ?? node.device_name ?? node.name;
+    const versions = node.platformVersion ?? node.osVersion ?? node.os_version ?? node.version ?? node.versions;
+    const plat = String(node.platformName ?? node.os ?? node.platform ?? platform ?? "").toLowerCase();
+    if (typeof name === "string" && versions !== undefined) {
+      for (const v of [].concat(versions)) {
+        const version = typeof v === "object" && v ? v.version ?? v.platformVersion ?? JSON.stringify(v) : v;
+        rows.push({ os: plat, device: `${name}-${version}` });
+      }
+      return;
+    }
+    for (const [k, v] of Object.entries(node)) walk(v, /android|ios/i.test(k) ? k.toLowerCase() : platform);
+  };
+  walk(data);
+  const seen = new Set();
+  return rows
+    .filter((r) => !os || !r.os || r.os.includes(os))
+    .filter((r) => (seen.has(r.device) ? false : seen.add(r.device)));
+}
+
+async function fileOrUrlForm(target, fields) {
+  const form = new FormData();
+  if (/^https?:\/\//.test(target)) {
+    form.append("url", target);
+  } else {
+    const info = await stat(target).catch(() => fail(`file not found: ${target}`));
+    if (info.size > 1024 ** 3) fail(`${target} is over the 1 GB upload limit`);
+    const blob = fs.openAsBlob ? await fs.openAsBlob(target) : new Blob([await readFile(target)]);
+    form.append("appFile", blob, basename(target));
+  }
+  for (const [k, v] of Object.entries(fields)) if (v !== undefined && v !== true) form.append(k, String(v));
+  return form;
+}
+
+export function buildRunBody(kind, args) {
+  const run = FRAMEWORK_RUNS[kind];
+  if (!run) fail(`unknown run kind "${kind}". Use one of: ${Object.keys(FRAMEWORK_RUNS).join(", ")}`);
+  if (!args.suite || args.suite === true) fail("--suite lt://... is required (the uploaded test suite)");
+  if (run.needsApp && (!args.app || args.app === true)) fail("--app lt://... is required (the uploaded app)");
+  if (!args.device.length) fail('at least one --device "Name-Version" is required, e.g. --device "Pixel 8-14"');
+  const body = {
+    testSuite: args.suite,
+    device: args.device,
+    build: typeof args.build === "string" ? args.build : `${kind} run`,
+    deviceLog: true,
+    video: true,
+    network: false,
+    queueTimeout: 10800,
+    idleTimeout: 150,
+  };
+  if (run.needsApp) body.app = args.app;
+  if (typeof args.tunnel === "string") { body.tunnel = true; body.tunnelName = args.tunnel; }
+  for (const pair of args.set) {
+    const i = String(pair).indexOf("=");
+    if (i < 1) fail(`--set expects key=value, got "${pair}"`);
+    const k = pair.slice(0, i);
+    const raw = pair.slice(i + 1);
+    let v = raw;
+    try { v = JSON.parse(raw); } catch { /* keep string */ }
+    body[k] = v;
+  }
+  // The XCUI API documents the device log flag in lower case.
+  if (kind === "xcui") { body.devicelog = body.deviceLog; delete body.deviceLog; }
+  return body;
+}
+
+export function pickId(data) {
+  const keys = ["app_url", "appUrl", "app_id", "appId", "buildId", "build_id", "BuildID", "buildID", "id"];
+  const seen = [];
+  const walk = (n) => {
+    if (!n || typeof n !== "object") return;
+    for (const k of keys) if (typeof n[k] === "string" || typeof n[k] === "number") seen.push([k, n[k]]);
+    Object.values(n).forEach(walk);
+  };
+  walk(data);
+  return seen[0];
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const [cmd, target] = args._;
+  switch (cmd) {
+    case "check": {
+      const data = await call("GET", `${URLS.mobile}/org/concurrency`);
+      const d = data?.data ?? data;
+      console.log(`Credentials OK for ${process.env.LT_USERNAME}${EU ? " (EU)" : ""}.`);
+      console.log(`Real device concurrency: max ${d.max_concurrency ?? "?"}, running ${d.running ?? "?"}, queued ${d.queued ?? "?"} (queue limit ${d.max_queue ?? "?"}).`);
+      return;
+    }
+    case "devices": {
+      const q = new URLSearchParams();
+      if (typeof args.region === "string") q.set("region", args.region);
+      if (typeof args.os === "string") q.set("os", args.os);
+      const data = await call("GET", `${URLS.mobile}/list?${q}`);
+      if (args.json) return print(data);
+      let rows = flattenDevices(data, typeof args.os === "string" ? args.os : "");
+      if (typeof args.grep === "string") rows = rows.filter((r) => r.device.toLowerCase().includes(args.grep.toLowerCase()));
+      if (!rows.length) { console.log("Could not read device names from the response; raw response follows."); return print(data); }
+      for (const r of rows) console.log(`${r.os.padEnd(8)} ${r.device}`);
+      console.log(`\n${rows.length} device/version pairs. Use the "Name-Version" value with --device, or Name + Version in Appium capabilities.`);
+      return;
+    }
+    case "apps": {
+      const types = typeof args.os === "string" ? [args.os] : ["android", "ios"];
+      for (const t of types) print(await call("GET", `${URLS.manual}/app/data?type=${t}&level=user`));
+      return;
+    }
+    case "upload-app": {
+      if (!target) fail("give the app file (.apk, .aab, .ipa) or a public https URL");
+      const form = await fileOrUrlForm(target, {
+        name: typeof args.name === "string" ? args.name : basename(target),
+        custom_id: args["custom-id"],
+        visibility: args.team ? "team" : undefined,
+      });
+      const data = await call("POST", `${URLS.manual}/app/upload/realDevice`, { form });
+      print(data);
+      const id = pickId(data);
+      if (id) console.log(`\nAPP: ${id[1]}`);
+      return;
+    }
+    case "upload-framework": {
+      if (!target) fail("give the file to upload");
+      if (!UPLOAD_TYPES.includes(args.type)) fail(`--type must be one of ${UPLOAD_TYPES.join(", ")}`);
+      const form = await fileOrUrlForm(target, { type: args.type, name: typeof args.name === "string" ? args.name : undefined });
+      const data = await call("POST", `${URLS.manual}/app/uploadFramework`, { form });
+      print(data);
+      const id = pickId(data);
+      if (id) console.log(`\nUPLOADED: ${id[1]}`);
+      return;
+    }
+    case "run": {
+      const body = buildRunBody(target, args);
+      if (args["dry-run"]) return print(body);
+      const data = await call("POST", `${URLS.framework}/${FRAMEWORK_RUNS[target].path}`, { json: body });
+      print(data);
+      const id = pickId(data);
+      if (id) console.log(`\nBUILD: ${id[1]}`);
+      console.log(`Dashboard: ${URLS.dashboard}`);
+      return;
+    }
+    case "build": {
+      if (!target) fail("give the build ID");
+      const url = args.framework
+        ? `${URLS.mobile}/framework/builds/${encodeURIComponent(target)}?include_session=true&limit=500`
+        : `${URLS.mobile}/builds/${encodeURIComponent(target)}`;
+      return print(await call("GET", url));
+    }
+    case "sessions": {
+      if (typeof args.build !== "string") fail("--build <build_id> is required");
+      return print(await call("GET", `${URLS.mobile}/sessions?build_id=${encodeURIComponent(args.build)}&limit=100`));
+    }
+    case "session": {
+      if (!target) fail("give the session (test) ID");
+      const logs = ["command", "appium", "network", "devicelog"];
+      if (args.log && !logs.includes(args.log)) fail(`--log must be one of ${logs.join(", ")}`);
+      const suffix = args.log ? `/log/${args.log}` : "";
+      return print(await call("GET", `${URLS.mobile}/sessions/${encodeURIComponent(target)}${suffix}`));
+    }
+    default:
+      console.log("Usage: node lt.mjs <check|devices|apps|upload-app|upload-framework|run|build|sessions|session> ...\nSee the header of this file for options.");
+      if (cmd && cmd !== "--help" && cmd !== "help") process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((e) => fail(e.cause ? `${e.message}: ${e.cause.code || e.cause.message} (network or proxy problem; check that *.lambdatest.com is reachable)` : e.message));
+}

@@ -116,7 +116,7 @@
     },
     {
       "name": "testmu-cloud",
-      "description": "Agent skills for TestMu AI cloud products: HyperExecute orchestration, SmartUI visual regression, accessibility scans. Need a TestMu AI account.",
+      "description": "Agent skills for TestMu AI cloud products: run existing suites on real devices and the browser grid, HyperExecute orchestration, SmartUI visual regression, accessibility scans. Need a TestMu AI account.",
       "source": "./",
       "strict": false,
       "category": "testing",
@@ -126,7 +126,9 @@
       "skills": [
         "./hyperexecute-skill",
         "./smartui-skill",
-        "./accessibility-skill"
+        "./accessibility-skill",
+        "./real-device-skill",
+        "./web-automation-skill"
       ]
     },
     {

@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "Dev-only: marks the shared installer and the tests in this folder as ES modules (Node 18). Each package has its own package.json."
+}

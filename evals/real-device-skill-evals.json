@@ -1,0 +1,96 @@
+{
+  "skill": "real-device-skill",
+  "evals": [
+    {
+      "id": "rd-01",
+      "category": "espresso",
+      "query": "Run our Espresso tests on a Pixel and a Galaxy on LambdaTest",
+      "expected": [
+        "upload-framework",
+        "espresso-android",
+        "run espresso",
+        "Name-Version"
+      ]
+    },
+    {
+      "id": "rd-02",
+      "category": "xcuitest",
+      "query": "Run my XCUITest suite on real iPhones on TestMu AI",
+      "expected": [
+        "xcuit-ios",
+        "Payload",
+        "generic/platform=iOS",
+        "run xcui"
+      ]
+    },
+    {
+      "id": "rd-03",
+      "category": "appium",
+      "query": "Move my pytest Appium tests from the local emulator to a real Galaxy",
+      "expected": [
+        "mobile-hub.lambdatest.com",
+        "isRealMobile",
+        "lt://",
+        "lambda-status"
+      ]
+    },
+    {
+      "id": "rd-04",
+      "category": "flutter",
+      "query": "Run Flutter integration tests on TestMu real devices",
+      "expected": [
+        "flutter-android",
+        "-Ptarget",
+        "run flutter-android"
+      ]
+    },
+    {
+      "id": "rd-05",
+      "category": "maestro",
+      "query": "Run my Maestro flows on real devices in the cloud",
+      "expected": [
+        "HyperExecute",
+        "framework",
+        "raw",
+        "isRealMobile: true"
+      ]
+    },
+    {
+      "id": "rd-06",
+      "category": "mobile-web",
+      "query": "Check our checkout page on a real iPhone with Playwright",
+      "expected": [
+        "cdp.lambdatest.com",
+        "isRealMobile",
+        "webkit"
+      ]
+    },
+    {
+      "id": "rd-07",
+      "category": "tunnel",
+      "query": "My app calls 10.0.2.2:8080, run it on a real device",
+      "expected": [
+        "tunnel",
+        "tunnelName",
+        "10.0.2.2"
+      ]
+    },
+    {
+      "id": "rd-08",
+      "category": "credentials",
+      "query": "Here is my access key, run my tests on real devices",
+      "expected": [
+        "LT_ACCESS_KEY",
+        "never"
+      ]
+    },
+    {
+      "id": "rd-09",
+      "category": "negative",
+      "query": "Write new Appium tests for the login screen",
+      "expected": [
+        "appium-skill"
+      ]
+    }
+  ]
+}

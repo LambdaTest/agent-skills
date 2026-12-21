@@ -1,0 +1,40 @@
+name: npx installers
+
+on:
+  pull_request:
+    paths:
+      - "npx/**"
+      - "real-device-skill/**"
+      - "web-automation-skill/**"
+      - ".github/workflows/npx-installers.yml"
+  push:
+    branches: [main]
+    paths:
+      - "npx/**"
+      - "real-device-skill/**"
+      - "web-automation-skill/**"
+
+jobs:
+  test:
+    name: ${{ matrix.package }} on ${{ matrix.os }}, Node ${{ matrix.node }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: ["18", "22"]
+        package: [real-device-skill, web-automation-skill]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: npx/${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Packed files
+        shell: bash
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e "const f=require('./pack.json')[0].files.map(x=>x.path);for(const p of ['cli.js','lib/installer.js','skills/${{ matrix.package }}/SKILL.md']){if(!f.includes(p)){console.error('missing from package: '+p);process.exit(1)}}if(f.some(p=>p.startsWith('test/')||p==='bundle.js')){console.error('dev file packed');process.exit(1)}console.log(f.length+' files')"
