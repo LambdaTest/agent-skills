@@ -5,13 +5,13 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const repo = fileURLToPath(new URL("../../", import.meta.url));
-const rd = await import(join(repo, "real-device-skill/scripts/lt.mjs"));
-const { detect } = await import(join(repo, "real-device-skill/scripts/detect.mjs"));
-const web = await import(join(repo, "web-automation-skill/scripts/lt-web.mjs"));
-const { detect: detectWeb } = await import(join(repo, "web-automation-skill/scripts/detect-web.mjs"));
+const rd = await import(pathToFileURL(join(repo, "real-device-skill/scripts/lt.mjs")).href);
+const { detect } = await import(pathToFileURL(join(repo, "real-device-skill/scripts/detect.mjs")).href);
+const web = await import(pathToFileURL(join(repo, "web-automation-skill/scripts/lt-web.mjs")).href);
+const { detect: detectWeb } = await import(pathToFileURL(join(repo, "web-automation-skill/scripts/detect-web.mjs")).href);
 
 function project(files) {
   const root = mkdtempSync(join(tmpdir(), "testmu-proj-"));
