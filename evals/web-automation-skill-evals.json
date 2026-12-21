@@ -1,0 +1,92 @@
+{
+  "skill": "web-automation-skill",
+  "evals": [
+    {
+      "id": "wa-01",
+      "category": "playwright",
+      "query": "Run our Playwright tests on Safari and Edge in the cloud",
+      "expected": [
+        "playwright-node-sdk",
+        "lambdatest.yml",
+        "pw-webkit"
+      ]
+    },
+    {
+      "id": "wa-02",
+      "category": "cypress",
+      "query": "Run my Cypress suite on LambdaTest",
+      "expected": [
+        "lambdatest-cypress",
+        "lambdatest-config.json",
+        "npm_dependencies",
+        "--sync=true"
+      ]
+    },
+    {
+      "id": "wa-03",
+      "category": "selenium-java",
+      "query": "Run our Selenium TestNG suite on the TestMu grid",
+      "expected": [
+        "lambdatest-selenium-java-sdk",
+        "TestNgTestListener",
+        "hub.lambdatest.com"
+      ]
+    },
+    {
+      "id": "wa-04",
+      "category": "selenium-python",
+      "query": "Point my pytest Selenium tests at the LambdaTest grid",
+      "expected": [
+        "webdriver.Remote",
+        "LT:Options",
+        "lambda-status"
+      ]
+    },
+    {
+      "id": "wa-05",
+      "category": "webdriverio",
+      "query": "Run my WebdriverIO tests cross-browser in the cloud",
+      "expected": [
+        "wdio.testmu.conf.js",
+        "hub.lambdatest.com"
+      ]
+    },
+    {
+      "id": "wa-06",
+      "category": "tunnel",
+      "query": "My site runs on localhost:3000, test it on cloud browsers",
+      "expected": [
+        "tunnel",
+        "tunnelName",
+        "LT --user"
+      ]
+    },
+    {
+      "id": "wa-07",
+      "category": "hyperexecute",
+      "query": "The cloud run takes 40 minutes, make it faster",
+      "expected": [
+        "HyperExecute",
+        "hyperexecute.yaml",
+        "hyperexecute-skill"
+      ]
+    },
+    {
+      "id": "wa-08",
+      "category": "smoke",
+      "query": "Run everything on 10 browsers right away",
+      "expected": [
+        "smoke run",
+        "one test"
+      ]
+    },
+    {
+      "id": "wa-09",
+      "category": "negative",
+      "query": "Write Playwright tests for the signup page",
+      "expected": [
+        "playwright-skill"
+      ]
+    }
+  ]
+}

@@ -76,7 +76,7 @@ npx agentskillsforall list https://github.com/LambdaTest/agent-skills.git
 | `testmu-unit` | Jest, Vitest, pytest, JUnit 5, TestNG and 10 more |
 | `testmu-bdd` | Cucumber, SpecFlow, Behave, Behat and 4 more |
 | `testmu-practices` | Flaky test fixes, framework migration, CI/CD pipelines |
-| `testmu-cloud` | HyperExecute, SmartUI, accessibility |
+| `testmu-cloud` | Running existing suites on real devices and the browser grid, HyperExecute, SmartUI, accessibility |
 | `testmu-agent-testing` | Coverage checklist for testing AI agents |
 | `testmu-migrations` | Moving suites from other testing clouds to TestMu AI |
 
@@ -112,6 +112,19 @@ Add the following to your capabilities:
 ```js
 tunnel: true,
 ```
+
+## Run Your Existing Tests on TestMu AI
+
+Two skills take a test suite you already have and get it running on TestMu AI (Formerly LambdaTest), step by step: they detect the framework, check your credentials, make the smallest change needed, run a smoke test, then the full run, and read back the results. Both install with one command:
+
+| Skill | Install | Runs |
+|-------|---------|------|
+| `real-device-skill` | `npx @testmuai/real-device-skill` | Appium, Espresso, XCUITest, Flutter, Maestro and mobile web tests on real Android and iOS devices |
+| `web-automation-skill` | `npx @testmuai/web-automation-skill` | Selenium, Playwright, Cypress and WebdriverIO tests on the cloud browser grid, with HyperExecute as an optional next step |
+
+The installer adds the skill to Claude Code (`~/.claude/skills`), Codex CLI and Gemini CLI (`~/.agents/skills`), for the agents it finds. `npx @testmuai/<package> uninstall` removes it. Both skills are also in the `testmu-cloud` plugin and work with `npx skills add LambdaTest/agent-skills --skill real-device-skill`.
+
+Then set `LT_USERNAME` and `LT_ACCESS_KEY` and ask: "Run my Espresso tests on a Pixel and a Galaxy" or "Run our Playwright suite on Safari and Edge in the cloud".
 
 ## Migration Skills: Move Test Suites to TestMu AI
 

@@ -1,0 +1,50 @@
+{
+  "name": "@testmuai/real-device-skill",
+  "version": "0.1.0",
+  "description": "Installs the TestMu AI real-device skill, so your AI coding agent can run your existing Appium, Espresso, XCUITest, Flutter, Maestro and mobile web tests on real Android and iOS devices, step by step.",
+  "type": "module",
+  "bin": {
+    "real-device-skill": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "lib",
+    "skills"
+  ],
+  "scripts": {
+    "bundle": "node bundle.js",
+    "prepack": "node bundle.js",
+    "test": "node bundle.js && node --test ../test/installer.test.js ../test/scripts.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "testmu-ai",
+    "lambdatest",
+    "agent-skill",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "real-device",
+    "appium",
+    "espresso",
+    "xcuitest",
+    "flutter",
+    "maestro",
+    "android",
+    "ios",
+    "mobile-testing",
+    "app-testing"
+  ],
+  "homepage": "https://github.com/LambdaTest/agent-skills/tree/main/real-device-skill",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LambdaTest/agent-skills.git",
+    "directory": "npx/real-device-skill"
+  },
+  "bugs": {
+    "url": "https://github.com/LambdaTest/agent-skills/issues"
+  },
+  "license": "MIT"
+}

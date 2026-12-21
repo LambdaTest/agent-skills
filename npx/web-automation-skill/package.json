@@ -1,0 +1,49 @@
+{
+  "name": "@testmuai/web-automation-skill",
+  "version": "0.1.0",
+  "description": "Installs the TestMu AI web automation skill, so your AI coding agent can run your existing Selenium, Playwright, Cypress and WebdriverIO tests on the TestMu AI cloud browser grid quickly, with HyperExecute as an optional next step.",
+  "type": "module",
+  "bin": {
+    "web-automation-skill": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "lib",
+    "skills"
+  ],
+  "scripts": {
+    "bundle": "node bundle.js",
+    "prepack": "node bundle.js",
+    "test": "node bundle.js && node --test ../test/installer.test.js ../test/scripts.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "testmu-ai",
+    "lambdatest",
+    "agent-skill",
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "selenium",
+    "playwright",
+    "cypress",
+    "webdriverio",
+    "cross-browser",
+    "browser-testing",
+    "selenium-grid",
+    "hyperexecute",
+    "e2e"
+  ],
+  "homepage": "https://github.com/LambdaTest/agent-skills/tree/main/web-automation-skill",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LambdaTest/agent-skills.git",
+    "directory": "npx/web-automation-skill"
+  },
+  "bugs": {
+    "url": "https://github.com/LambdaTest/agent-skills/issues"
+  },
+  "license": "MIT"
+}
