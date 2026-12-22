@@ -287,8 +287,60 @@ test("detect: reports noTestsFound for an empty project only", () => {
   assert.equal(detectWeb(project({ "requirements.txt": "selenium==4.27.0" })).noTestsFound, false);
 });
 
+// Runs a script with fetch replaced by a stub that answers every request with `body` (no network).
+function withStub(script, body, ...args) {
+  const dir = mkdtempSync(join(tmpdir(), "testmu-stub-"));
+  const stub = join(dir, "stub.cjs");
+  writeFileSync(stub, `globalThis.fetch = async () => ({ ok: true, status: 200, text: async () => ${JSON.stringify(JSON.stringify(body))} });`);
+  return spawnSync(process.execPath, ["--require", stub, join(repo, script), ...args], {
+    env: { PATH: process.env.PATH, LT_USERNAME: "u", LT_ACCESS_KEY: "k" },
+    encoding: "utf8",
+  });
+}
+
+test("lt.mjs check: warns when the plan has no real-device concurrency", () => {
+  assert.equal(rd.planWarning({ max_concurrency: 5 }), null);
+  assert.equal(rd.planWarning({}), null);
+  assert.match(rd.planWarning({ max_concurrency: 0 }), /plan does not include real-device app automation/);
+  const r = withStub("real-device-skill/scripts/lt.mjs", { data: { max_concurrency: 0, running: 0, queued: 0, max_queue: 0 } }, "check");
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /Credentials OK/);
+  assert.match(r.stdout, /max 0, running 0/);
+  assert.match(r.stdout, /WARNING: .*concurrency 0/);
+  const ok = withStub("real-device-skill/scripts/lt.mjs", { data: { max_concurrency: 2, running: 0, queued: 0, max_queue: 5 } }, "check");
+  assert.doesNotMatch(ok.stdout, /WARNING/);
+});
+
+test("formatList: one compact line per row, empty and null data", () => {
+  for (const { formatList } of [rd, web]) {
+    const out = formatList({ data: [
+      { build_id: "B1", name: "Selenium 4 Example", status_ind: "completed", dashboard_url: "https://automation.lambdatest.com/build/B1", create_timestamp: "2026-12-22T10:00:00Z" },
+      { test_id: "T1", name: "t", status_ind: "passed", remark: "ok", duration: 5, browser: "Chrome" },
+    ] }, "builds");
+    const lines = out.split("\n");
+    assert.equal(lines.length, 2);
+    assert.match(lines[0], /^B1  Selenium 4 Example  completed  .*2026-12-22.*https:\/\/automation\.lambdatest\.com\/build\/B1$/);
+    assert.match(lines[1], /^T1  t  passed  duration 5  Chrome  remark: ok$/);
+    assert.equal(formatList({ data: null }, "builds"), "No builds found.");
+    assert.equal(formatList({ data: [] }, "sessions"), "No sessions found.");
+    assert.equal(formatList([], "builds"), "No builds found.");
+    assert.equal(formatList("not json", "builds"), null);
+  }
+});
+
+test("builds and sessions print the compact view, --json keeps the raw response", () => {
+  const body = { data: [{ build_id: "B1", name: "My build", status_ind: "running", dashboard_url: "https://d/B1" }] };
+  for (const [script, args] of [["real-device-skill/scripts/lt.mjs", ["sessions", "--build", "B1"]], ["web-automation-skill/scripts/lt-web.mjs", ["sessions", "--build", "B1"]], ["real-device-skill/scripts/lt.mjs", ["builds"]], ["web-automation-skill/scripts/lt-web.mjs", ["builds"]]]) {
+    const compact = withStub(script, body, ...args);
+    assert.equal(compact.stdout.trim(), "B1  My build  running  https://d/B1");
+    const raw = withStub(script, body, ...args, "--json");
+    assert.deepEqual(JSON.parse(raw.stdout), body);
+    assert.equal(withStub(script, { data: null }, ...args).stdout.trim(), `No ${args[0]} found.`);
+  }
+});
+
 test("sample files: no em or en dashes", () => {
-  for (const f of ["real-device-skill/scripts/samples.mjs", "web-automation-skill/scripts/samples-web.mjs", "real-device-skill/reference/samples.md", "web-automation-skill/reference/samples.md", "real-device-skill/SKILL.md", "web-automation-skill/SKILL.md"]) {
+  for (const f of ["real-device-skill/scripts/samples.mjs", "web-automation-skill/scripts/samples-web.mjs", "real-device-skill/reference/samples.md", "web-automation-skill/reference/samples.md", "real-device-skill/SKILL.md", "web-automation-skill/SKILL.md", "real-device-skill/scripts/lt.mjs", "web-automation-skill/scripts/lt-web.mjs"]) {
     assert.doesNotMatch(readFileSync(join(repo, f), "utf8"), /[\u2013\u2014]/, f);
   }
 });

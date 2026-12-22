@@ -30,7 +30,7 @@ Match the language the user already uses (their repo, or what they said). Androi
 ## The walkthrough (on yes)
 
 1. **Pick the entry.** `lt.mjs samples --lang <lang> --platform android`. Use the entry marked default. Tell the user its id and repo in one line.
-2. **Credentials.** Step 0 (`lt.mjs check`) must pass: the upload and the run need them.
+2. **Credentials and plan.** Step 0 (`lt.mjs check`) must pass: the upload and the run need them. If it prints `max 0` and a `WARNING` line, the plan has no real-device app automation: stop before cloning, uploading or installing anything, tell the user, and offer the `web-automation-skill` sample instead (a cloud browser needs no real-device plan).
 3. **Tools.** Check each item in `requires` (`git --version`, `java -version`, `mvn -v`, `python3 --version`, `node --version`). If one is missing or too old, tell the user which one and how to install it, then stop. Do not install system tools for them.
 4. **Clone** into `~/testmu-ai-samples/<id>` (Windows: `%USERPROFILE%\testmu-ai-samples\<id>`):
    ```bash
@@ -52,7 +52,7 @@ Match the language the user already uses (their repo, or what they said). Androi
 8. **Install** with the entry's `install` command, run from the clone (plus `subdir` if the entry has one).
 9. **Run card, one yes** (the Step 7 card): route Appium (sample `<id>`), the app ID, the device, the build name, the command, tunnel off. Wait for the yes.
 10. **Run** the entry's `run` command with a long shell timeout (a few minutes).
-11. **Read the result from the API, not the exit code.** Several samples swallow errors or never mark the session. Find the build by its name with `lt.mjs builds --limit 10`, then `lt.mjs sessions --build <build_id>`. A session that is `completed` with no error ran to the end; the samples don't mark passed, so check the video if in doubt. `error`, `idle_timeout` or a session that never started is a failure: triage it as in Step 8.
+11. **Read the result from the API, not the exit code.** Several samples swallow errors or never mark the session. Find the build by its name with `lt.mjs builds --limit 10` (one line per build), then `lt.mjs sessions --build <build_id>` (one line per session; `--json` for the raw response). A build can still show "running" right after its sessions finish: judge pass or fail from the session status, and re-check after about 30 seconds if a session itself is still running. A session that is `completed` with no error ran to the end; the samples don't mark passed, so check the video if in doubt. `error`, `idle_timeout` or a session that never started is a failure: triage it as in Step 8.
 12. **Result card**, then the next step:
 
 ```text

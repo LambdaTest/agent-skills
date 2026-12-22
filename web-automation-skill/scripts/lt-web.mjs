@@ -4,9 +4,9 @@
 // Set LT_REGION=eu to use the EU data centre API.
 //
 //   node lt-web.mjs check
-//   node lt-web.mjs builds [--limit 10]
+//   node lt-web.mjs builds [--limit 10] [--json]
 //   node lt-web.mjs build <build_id>
-//   node lt-web.mjs sessions --build <build_id> [--limit 100]
+//   node lt-web.mjs sessions --build <build_id> [--limit 100] [--json]
 //   node lt-web.mjs session <session_id> [--log command|selenium|network|console]
 //   node lt-web.mjs tunnels
 //   node lt-web.mjs samples [--lang java|python|javascript] [--framework selenium|playwright] [--id <id>] [--json]
@@ -106,6 +106,41 @@ export function applyFixups(dir, sample) {
 }
 
 const print = (d) => console.log(typeof d === "string" ? d : JSON.stringify(d, null, 2));
+
+const ID_KEYS = ["build_id", "test_id", "session_id", "id"];
+
+const firstOf = (row, keys) => {
+  for (const k of keys) if (row[k] !== undefined && row[k] !== null && row[k] !== "" && typeof row[k] !== "object") return String(row[k]);
+};
+
+// One line per row: id, name, status, duration, created, remark, device/browser, dashboard URL (whatever the row has).
+// Returns null when the response is not a list, so the caller can print it raw.
+export function formatList(data, label) {
+  const d = data && typeof data === "object" && !Array.isArray(data) && "data" in data ? data.data : data;
+  const rows = Array.isArray(d) ? d : d && typeof d === "object" ? [d.builds, d.sessions, d.apps, d.data].find(Array.isArray) : d === null ? [] : undefined;
+  if (!rows) return null;
+  if (!rows.length) return `No ${label} found.`;
+  return rows.map((r) => {
+    const duration = firstOf(r, ["duration"]);
+    return [
+      firstOf(r, ID_KEYS),
+      firstOf(r, ["name", "app_name", "appName", "build_name", "test_name"]),
+      firstOf(r, ["status_ind", "status"]),
+      duration && `duration ${duration}`,
+      firstOf(r, ["device", "device_name", "deviceName", "browser", "os", "platform_name"]),
+      firstOf(r, ["create_timestamp", "created_at", "createdAt", "created"]),
+      firstOf(r, ["remark"]) && `remark: ${firstOf(r, ["remark"])}`,
+      firstOf(r, ["dashboard_url"]),
+    ].filter(Boolean).join("  ");
+  }).join("\n");
+}
+
+// Compact list by default, raw JSON with --json (or when the response is not a list).
+function printList(data, label, args) {
+  const text = args.json ? null : formatList(data, label);
+  if (text === null) return print(data);
+  console.log(text);
+}
 const num = (v, d) => (typeof v === "string" && /^\d+$/.test(v) ? v : d);
 
 async function main() {
@@ -120,13 +155,13 @@ async function main() {
       return;
     }
     case "builds":
-      return print(await get(`/builds?limit=${num(args.limit, "10")}`));
+      return printList(await get(`/builds?limit=${num(args.limit, "10")}`), "builds", args);
     case "build":
       if (!id) fail("give the build ID");
       return print(await get(`/builds/${encodeURIComponent(id)}`));
     case "sessions":
       if (typeof args.build !== "string") fail("--build <build_id> is required");
-      return print(await get(`/sessions?build_id=${encodeURIComponent(args.build)}&limit=${num(args.limit, "100")}`));
+      return printList(await get(`/sessions?build_id=${encodeURIComponent(args.build)}&limit=${num(args.limit, "100")}`), "sessions", args);
     case "session": {
       if (!id) fail("give the session (test) ID");
       if (args.log && !LOGS.includes(args.log)) fail(`--log must be one of ${LOGS.join(", ")}`);
@@ -145,7 +180,7 @@ async function main() {
       }
       if (args.json) return print(list);
       if (!list.length) return console.log("No sample matches these filters.");
-      console.log(`Official TestMu AI web samples (${list.length}). Each runs one test on Chrome latest, Windows 10. Clone one, apply its fixups, install, run.\n`);
+      console.log(`Official TestMu AI web samples (${list.length}). Each runs one test on the browser and OS the sample itself sets. Clone one, apply its fixups, install, run.\n`);
       console.log(list.map(formatSample).join("\n\n"));
       return;
     }

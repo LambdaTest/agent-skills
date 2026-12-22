@@ -1,7 +1,7 @@
 // Official TestMu AI (formerly LambdaTest) web samples for users who have no tests yet. Data only.
 // Read by `node lt-web.mjs samples`. Each fixup is a literal find/replace that must match exactly once
 // in the cloned file. Checked against each repository's default branch on 2026-12-22 (HEAD sha in the
-// comment above each entry). Every sample runs one test on its own browser: Chrome latest on Windows 10.
+// comment above each entry). Every sample runs one test on the browser and OS its own code sets.
 // `build` is the build name the sample sets, used to find its result with `lt-web.mjs builds`.
 
 const VENV = "python3 -m venv .venv && . .venv/bin/activate";

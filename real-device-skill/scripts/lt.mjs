@@ -4,15 +4,16 @@
 // Set LT_REGION=eu to use the EU data centre endpoints.
 //
 //   node lt.mjs check
+//        Prints a WARNING when the plan has real device concurrency 0 (no real-device app automation).
 //   node lt.mjs devices [--os android|ios] [--region us|eu|ap] [--grep <text>] [--json]
-//   node lt.mjs apps [--os android|ios]
+//   node lt.mjs apps [--os android|ios] [--json]
 //   node lt.mjs upload-app <file|https-url> [--name <name>] [--custom-id <id>] [--team]
 //   node lt.mjs upload-framework <file> --type espresso-android|xcuit-ios|flutter-android|flutter-ios [--name <name>]
 //   node lt.mjs run <espresso|xcui|flutter-android|flutter-ios> --suite lt://... [--app lt://...]
 //        --device "Pixel 8-14" [--device ...] [--build <name>] [--tunnel <tunnelName>] [--set key=value ...]
-//   node lt.mjs builds [--limit 10]
+//   node lt.mjs builds [--limit 10] [--json]
 //   node lt.mjs build <build_id> [--framework]
-//   node lt.mjs sessions --build <build_id>
+//   node lt.mjs sessions --build <build_id> [--json]
 //   node lt.mjs session <session_id> [--log command|appium|network|devicelog]
 //   node lt.mjs samples [--lang java|python|javascript] [--platform android|ios] [--id <id>] [--json]
 //        Official sample projects for users with no app or tests yet (no network, no credentials).
@@ -86,6 +87,41 @@ async function call(method, url, { json, form } = {}) {
 }
 
 const print = (data) => console.log(typeof data === "string" ? data : JSON.stringify(data, null, 2));
+
+const ID_KEYS = ["build_id", "buildId", "BuildID", "test_id", "session_id", "sessionId", "app_url", "appUrl", "app_id", "appId", "id"];
+
+const firstOf = (row, keys) => {
+  for (const k of keys) if (row[k] !== undefined && row[k] !== null && row[k] !== "" && typeof row[k] !== "object") return String(row[k]);
+};
+
+// One line per row: id, name, status, duration, created, remark, device/browser, dashboard URL (whatever the row has).
+// Returns null when the response is not a list, so the caller can print it raw.
+export function formatList(data, label) {
+  const d = data && typeof data === "object" && !Array.isArray(data) && "data" in data ? data.data : data;
+  const rows = Array.isArray(d) ? d : d && typeof d === "object" ? [d.builds, d.sessions, d.apps, d.data].find(Array.isArray) : d === null ? [] : undefined;
+  if (!rows) return null;
+  if (!rows.length) return `No ${label} found.`;
+  return rows.map((r) => {
+    const duration = firstOf(r, ["duration"]);
+    return [
+      firstOf(r, ID_KEYS),
+      firstOf(r, ["name", "app_name", "appName", "build_name", "test_name"]),
+      firstOf(r, ["status_ind", "status"]),
+      duration && `duration ${duration}`,
+      firstOf(r, ["device", "device_name", "deviceName", "browser", "os", "platform_name"]),
+      firstOf(r, ["create_timestamp", "created_at", "createdAt", "created"]),
+      firstOf(r, ["remark"]) && `remark: ${firstOf(r, ["remark"])}`,
+      firstOf(r, ["dashboard_url"]),
+    ].filter(Boolean).join("  ");
+  }).join("\n");
+}
+
+// Compact list by default, raw JSON with --json (or when the response is not a list).
+function printList(data, label, args) {
+  const text = args.json ? null : formatList(data, label);
+  if (text === null) return print(data);
+  console.log(text);
+}
 
 // The device list format is not documented in detail, so flatten whatever comes back into "Name-Version" strings.
 export function flattenDevices(data, os) {
@@ -212,6 +248,11 @@ export function applyFixups(dir, sample, values) {
   return { ok: true, changed: [...files.keys()] };
 }
 
+export function planWarning(d) {
+  if (Number(d?.max_concurrency) !== 0) return null;
+  return "WARNING: this account has real device concurrency 0, so its plan does not include real-device app automation. The grid rejects runs with \"Real Mobile App Automation not allowed on your current plan\". Do not upload, clone or run anything for real devices; upgrade at https://billing.lambdatest.com/billing/plans or use the web automation skill.";
+}
+
 export function pickId(data) {
   const keys = ["app_url", "appUrl", "app_id", "appId", "buildId", "build_id", "BuildID", "buildID", "id"];
   const seen = [];
@@ -233,6 +274,8 @@ async function main() {
       const d = data?.data ?? data;
       console.log(`Credentials OK for ${process.env.LT_USERNAME}${EU ? " (EU)" : ""}.`);
       console.log(`Real device concurrency: max ${d.max_concurrency ?? "?"}, running ${d.running ?? "?"}, queued ${d.queued ?? "?"} (queue limit ${d.max_queue ?? "?"}).`);
+      const warning = planWarning(d);
+      if (warning) console.log(warning);
       return;
     }
     case "devices": {
@@ -250,7 +293,11 @@ async function main() {
     }
     case "apps": {
       const types = typeof args.os === "string" ? [args.os] : ["android", "ios"];
-      for (const t of types) print(await call("GET", `${URLS.manual}/app/data?type=${t}&level=user`));
+      for (const t of types) {
+        const data = await call("GET", `${URLS.manual}/app/data?type=${t}&level=user`);
+        if (!args.json && types.length > 1) console.log(`${t}:`);
+        printList(data, `${t} apps`, args);
+      }
       return;
     }
     case "upload-app": {
@@ -287,7 +334,7 @@ async function main() {
       return;
     }
     case "builds":
-      return print(await call("GET", `${URLS.mobile}/builds?limit=${/^\d+$/.test(String(args.limit)) ? args.limit : 10}`));
+      return printList(await call("GET", `${URLS.mobile}/builds?limit=${/^\d+$/.test(String(args.limit)) ? args.limit : 10}`), "builds", args);
     case "build": {
       if (!target) fail("give the build ID");
       const url = args.framework
@@ -297,7 +344,7 @@ async function main() {
     }
     case "sessions": {
       if (typeof args.build !== "string") fail("--build <build_id> is required");
-      return print(await call("GET", `${URLS.mobile}/sessions?build_id=${encodeURIComponent(args.build)}&limit=100`));
+      return printList(await call("GET", `${URLS.mobile}/sessions?build_id=${encodeURIComponent(args.build)}&limit=100`), "sessions", args);
     }
     case "session": {
       if (!target) fail("give the session (test) ID");

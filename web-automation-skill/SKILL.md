@@ -82,7 +82,7 @@ It reports frameworks with language and version, files already pointing at TestM
 
 If `alreadyOnTestMu` lists files, fix that setup instead of adding a second one. If several suites exist, ask which to run first.
 
-**No tests yet?** When detect prints `"noTestsFound": true`, or the user says they have no tests, say so and offer: "Try an official TestMu AI sample in Java, Python or JavaScript?" (Selenium by default, Playwright on request). On yes, follow `reference/samples.md`: `lt-web.mjs samples --lang <lang>` gives the entry, then you check its tools, clone it to `~/testmu-ai-samples/<id>`, apply its listed fixups with `lt-web.mjs samples --id <id> --apply <dir>`, install, and go to Step 5 (run card and one yes; the sample has one test on Chrome latest, Windows 10). After the result, offer: "Now point me at your own tests, or write tests with `selenium-skill` / `playwright-skill`?"
+**No tests yet?** When detect prints `"noTestsFound": true`, or the user says they have no tests, say so and offer: "Try an official TestMu AI sample in Java, Python or JavaScript?" (Selenium by default, Playwright on request). On yes, follow `reference/samples.md`: `lt-web.mjs samples --lang <lang>` gives the entry, then you check its tools, clone it to `~/testmu-ai-samples/<id>`, apply its listed fixups with `lt-web.mjs samples --id <id> --apply <dir>`, install, and go to Step 5 (run card and one yes; the sample has one test on the browser and OS it sets itself). After the result, offer: "Now point me at your own tests, or write tests with `selenium-skill` / `playwright-skill`?"
 
 ### Step 2. Pick browsers
 
@@ -133,7 +133,8 @@ After a green smoke run, show the full plan (tests, browsers, parallel sessions)
 
 Read `reference/results-and-debugging.md`. In short:
 
-- `node "<skill dir>/scripts/lt-web.mjs" builds` → latest builds; `sessions --build <id>` → each test with status; `session <id> --log command|selenium|network|console` → logs.
+- `node "<skill dir>/scripts/lt-web.mjs" builds` → latest builds; `sessions --build <id>` → each test with status (both print one line per row; add `--json` for the raw response); `session <id> --log command|selenium|network|console` → logs.
+- A build can still show "running" right after its sessions finish: judge pass or fail from the session status, and re-check after about 30 seconds if a session itself is still running.
 - With the MCP server connected, its Automation tool explains a failed test from its test ID (command, network and console logs in one place).
 - Dashboard: https://automation.lambdatest.com/build (video, screenshots, logs per test).
 

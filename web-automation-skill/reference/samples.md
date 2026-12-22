@@ -10,7 +10,7 @@ node "<skill dir>/scripts/lt-web.mjs" samples --lang python --framework selenium
 node "<skill dir>/scripts/lt-web.mjs" samples --json                  # machine-readable
 ```
 
-It needs no network and no credentials. Each entry has the repo, branch and folder, the tools it needs, the install and run commands, the build name it reports under, its fixups and known caveats. Every sample runs one test on Chrome latest, Windows 10.
+It needs no network and no credentials. Each entry has the repo, branch and folder, the tools it needs, the install and run commands, the build name it reports under, its fixups and known caveats. Each sample runs one test on the browser and OS its own code sets (the session list shows which).
 
 ## When to offer it
 
@@ -43,14 +43,14 @@ Match the language the user already uses. Selenium is the default for every lang
    ```
    If it fails with "expected ... once", the sample changed upstream: stop and tell the user. Do not guess a new edit.
 6. **Install** with the entry's `install` command, run from the clone (plus `subdir` if the entry has one).
-7. **Run card, one yes** (the Step 5 smoke card): the sample id and framework, the one test, Chrome latest on Windows 10, tunnel off, the build name, the command. Wait for the yes.
+7. **Run card, one yes** (the Step 5 smoke card): the sample id and framework, the one test, the browser and OS the sample sets, tunnel off, the build name, the command. Wait for the yes.
 8. **Run** the entry's `run` command with a long shell timeout.
-9. **Read the result from the API, not the exit code.** Several samples catch errors and exit 0. Find the build by its name with `lt-web.mjs builds`, then `lt-web.mjs sessions --build <build_id>` for the session status. A failed session: triage it as in Step 7.
+9. **Read the result from the API, not the exit code.** Several samples catch errors and exit 0. Find the build by its name with `lt-web.mjs builds`, then `lt-web.mjs sessions --build <build_id>` for the session status (one line per row; `--json` for the raw response). A build can still show "running" right after its sessions finish: judge pass or fail from the session status, and re-check after about 30 seconds if a session itself is still running. A failed session: triage it as in Step 7.
 10. **Result card**, then the next step:
 
 ```text
 TestMu AI browser grid: sample selenium-python
-  Result:   1 passed (Chrome latest, Windows 10)
+  Result:   1 passed (browser and OS as shown in the session)
   Build:    "Selenium 4 Example"  https://automation.lambdatest.com/build
 Next: point me at your own tests, or write tests with selenium-skill?
 ```
