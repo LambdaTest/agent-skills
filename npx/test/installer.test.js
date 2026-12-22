@@ -9,8 +9,8 @@ import { fileURLToPath } from "node:url";
 
 const npx = fileURLToPath(new URL("../", import.meta.url));
 const PACKAGES = [
-  { dir: "real-device-skill", skill: "real-device-skill", files: ["SKILL.md", "scripts/lt.mjs", "scripts/detect.mjs", "reference/framework-runs.md"] },
-  { dir: "web-automation-skill", skill: "web-automation-skill", files: ["SKILL.md", "scripts/lt-web.mjs", "scripts/detect-web.mjs", "reference/cypress.md"] },
+  { dir: "real-device-skill", skill: "real-device-skill", files: ["SKILL.md", "scripts/lt.mjs", "scripts/detect.mjs", "scripts/samples.mjs", "reference/framework-runs.md", "reference/samples.md"] },
+  { dir: "web-automation-skill", skill: "web-automation-skill", files: ["SKILL.md", "scripts/lt-web.mjs", "scripts/detect-web.mjs", "scripts/samples-web.mjs", "reference/cypress.md", "reference/samples.md"] },
 ];
 
 for (const p of PACKAGES) execFileSync(process.execPath, [join(npx, p.dir, "bundle.js")], { stdio: "ignore" });

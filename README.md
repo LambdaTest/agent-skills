@@ -126,6 +126,8 @@ The installer adds the skill to Claude Code (`~/.claude/skills`), Codex CLI and 
 
 Then set `LT_USERNAME` and `LT_ACCESS_KEY` and ask: "Run my Espresso tests on a Pixel and a Galaxy" or "Run our Playwright suite on Safari and Edge in the cloud".
 
+No tests yet? Ask "Try a TestMu AI sample": the skill clones an official sample in Java, Python or JavaScript, sets it up and runs one test after one yes from you.
+
 ## Migration Skills: Move Test Suites to TestMu AI
 
 These skills migrate an existing suite from another testing cloud or tool to TestMu AI (Formerly LambdaTest) with the smallest working diff: same tests, same framework, same language, new endpoints, capabilities, status hooks, uploads, tunnel and CI. Each skill first asks which TestMu AI product you are moving to (Browser Cloud and Real Device Cloud, or HyperExecute), then converts the repo, verifies it, and writes a `TESTMU_MIGRATION.md` record.

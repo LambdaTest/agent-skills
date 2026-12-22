@@ -139,9 +139,10 @@ export function detect(root) {
     localUrls,
     testScripts,
     ci,
+    noTestsFound: frameworks.length === 0,
     nextStep: frameworks.length
       ? `Confirm with the user which suite to run first: ${frameworks.map((f) => `${f.framework} (${f.language})`).join(", ")}`
-      : "No Selenium, Playwright, Cypress or WebdriverIO setup found. Ask the user where the tests are, or hand over to a framework skill to write them.",
+      : "No Selenium, Playwright, Cypress or WebdriverIO setup found. Offer an official TestMu AI sample (lt-web.mjs samples, reference/samples.md), ask where the tests are, or hand over to a framework skill to write them.",
   };
 }
 

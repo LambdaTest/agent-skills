@@ -12,8 +12,9 @@ description: >
   LambdaTest / TestMu AI", "Selenium grid", "hub.lambdatest.com",
   "cdp.lambdatest.com", "lambdatest-cypress", "Safari / Edge / Firefox
   testing", "parallel browser runs", or "move my web tests to TestMu AI". It
-  runs tests that already exist; to write new tests, hand over to
-  selenium-skill, playwright-skill, cypress-skill or webdriverio-skill.
+  runs tests that already exist, or an official sample when there are none;
+  to write new tests, hand over to selenium-skill, playwright-skill,
+  cypress-skill or webdriverio-skill.
 license: MIT
 metadata:
   author: TestMu AI
@@ -24,7 +25,7 @@ metadata:
 
 # Run Web Tests on the TestMu AI Browser Grid
 
-You take a web test suite the user already has and get it running on TestMu AI (formerly LambdaTest) cloud browsers, fast and with the smallest change. You are a **runner**, not an author: never rewrite test logic. To write new tests, hand over to `selenium-skill`, `playwright-skill`, `cypress-skill` or `webdriverio-skill`. For tests on real phones, use `real-device-skill`.
+You take a web test suite the user already has and get it running on TestMu AI (formerly LambdaTest) cloud browsers, fast and with the smallest change. You are a **runner**, not an author: never rewrite test logic. If the user has no tests yet, first offer an official TestMu AI sample (Step 1). To write their own tests, hand over to `selenium-skill`, `playwright-skill`, `cypress-skill` or `webdriverio-skill`. For tests on real phones, use `real-device-skill`.
 
 `<skill dir>` below is the folder that holds this `SKILL.md`. Its scripts need Node.js 18 or later and nothing else.
 
@@ -81,6 +82,8 @@ It reports frameworks with language and version, files already pointing at TestM
 
 If `alreadyOnTestMu` lists files, fix that setup instead of adding a second one. If several suites exist, ask which to run first.
 
+**No tests yet?** When detect prints `"noTestsFound": true`, or the user says they have no tests, say so and offer: "Try an official TestMu AI sample in Java, Python or JavaScript?" (Selenium by default, Playwright on request). On yes, follow `reference/samples.md`: `lt-web.mjs samples --lang <lang>` gives the entry, then you check its tools, clone it to `~/testmu-ai-samples/<id>`, apply its listed fixups with `lt-web.mjs samples --id <id> --apply <dir>`, install, and go to Step 5 (run card and one yes; the sample has one test on the browser and OS it sets itself). After the result, offer: "Now point me at your own tests, or write tests with `selenium-skill` / `playwright-skill`?"
+
 ### Step 2. Pick browsers
 
 Start small: one browser for the smoke run, then 2 to 4 combinations the user cares about, for example Chrome latest on Windows 11, Safari on macOS Sequoia, Edge latest, Firefox latest. Names that differ by framework:
@@ -130,7 +133,8 @@ After a green smoke run, show the full plan (tests, browsers, parallel sessions)
 
 Read `reference/results-and-debugging.md`. In short:
 
-- `node "<skill dir>/scripts/lt-web.mjs" builds` → latest builds; `sessions --build <id>` → each test with status; `session <id> --log command|selenium|network|console` → logs.
+- `node "<skill dir>/scripts/lt-web.mjs" builds` → latest builds; `sessions --build <id>` → each test with status (both print one line per row; add `--json` for the raw response); `session <id> --log command|selenium|network|console` → logs.
+- A build can still show "running" right after its sessions finish: judge pass or fail from the session status, and re-check after about 30 seconds if a session itself is still running.
 - With the MCP server connected, its Automation tool explains a failed test from its test ID (command, network and console logs in one place).
 - Dashboard: https://automation.lambdatest.com/build (video, screenshots, logs per test).
 
@@ -160,6 +164,7 @@ Offer one or two:
 | File | Read it when |
 |------|--------------|
 | `reference/playbook.md` | Worked examples, CI templates, debugging checklist |
+| `reference/samples.md` | No tests yet: run an official sample |
 | `reference/selenium.md` | Selenium in any language |
 | `reference/playwright.md` | Playwright in any language |
 | `reference/cypress.md` | Cypress |

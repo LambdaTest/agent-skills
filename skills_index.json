@@ -1633,7 +1633,7 @@
     {
       "name": "real-device-skill",
       "path": "real-device-skill",
-      "description": "Runs a user's existing mobile tests on TestMu AI (formerly LambdaTest) real Android and iOS devices, step by step: detect the framework, check credentials, build and upload the app and test suite, pick devices, wire the capabilities, open a tunnel if needed, run, then read results and triage failures. Covers Appium (native and hybrid apps), Espresso, XCUITest, Flutter integration tests, Maestro flows (through HyperExecute) and mobile web on real phone browsers (Appium or Playwright). Use when the user says \"run my tests on real devices\", \"real device cloud\", \"upload my APK / IPA\", \"run Espresso / XCUITest on TestMu\", \"test my app on a real iPhone / Pixel / Galaxy\", \"lt://APP\", \"isRealMobile\", \"App Automation\", or \"move my mobile tests to TestMu AI / LambdaTest\". It runs tests that already exist; to write new tests, hand over to appium-skill, espresso-skill, xcuitest-skill or flutter-testing-skill.",
+      "description": "Runs a user's existing mobile tests on TestMu AI (formerly LambdaTest) real Android and iOS devices, step by step: detect the framework, check credentials, build and upload the app and test suite, pick devices, wire the capabilities, open a tunnel if needed, run, then read results and triage failures. Covers Appium (native and hybrid apps), Espresso, XCUITest, Flutter integration tests, Maestro flows (through HyperExecute) and mobile web on real phone browsers (Appium or Playwright). Use when the user says \"run my tests on real devices\", \"real device cloud\", \"upload my APK / IPA\", \"run Espresso / XCUITest on TestMu\", \"test my app on a real iPhone / Pixel / Galaxy\", \"lt://APP\", \"isRealMobile\", \"App Automation\", or \"move my mobile tests to TestMu AI / LambdaTest\". It runs tests that already exist, or an official sample when there are none; to write new tests, hand over to appium-skill, espresso-skill, xcuitest-skill or flutter-testing-skill.",
       "languages": [
         "Java",
         "Kotlin",
@@ -1656,6 +1656,7 @@
           "real-device-skill/reference/mobile-web.md",
           "real-device-skill/reference/playbook.md",
           "real-device-skill/reference/results-and-debugging.md",
+          "real-device-skill/reference/samples.md",
           "real-device-skill/reference/tunnel.md"
         ]
       }
@@ -1663,7 +1664,7 @@
     {
       "name": "web-automation-skill",
       "path": "web-automation-skill",
-      "description": "Gets a user's existing Selenium, Playwright, Cypress or WebdriverIO suite running on the TestMu AI (formerly LambdaTest) cloud browser grid quickly, step by step: detect the framework, check credentials, choose the fastest path (no-code-change SDK or CLI where one exists, otherwise a remote driver or CDP endpoint), pick browsers and operating systems, open a tunnel for localhost, run, read results and triage failures, then optionally scale out on HyperExecute. Use when the user says \"run my Selenium / Playwright / Cypress tests on the cloud\", \"cross-browser\", \"run on LambdaTest / TestMu AI\", \"Selenium grid\", \"hub.lambdatest.com\", \"cdp.lambdatest.com\", \"lambdatest-cypress\", \"Safari / Edge / Firefox testing\", \"parallel browser runs\", or \"move my web tests to TestMu AI\". It runs tests that already exist; to write new tests, hand over to selenium-skill, playwright-skill, cypress-skill or webdriverio-skill.",
+      "description": "Gets a user's existing Selenium, Playwright, Cypress or WebdriverIO suite running on the TestMu AI (formerly LambdaTest) cloud browser grid quickly, step by step: detect the framework, check credentials, choose the fastest path (no-code-change SDK or CLI where one exists, otherwise a remote driver or CDP endpoint), pick browsers and operating systems, open a tunnel for localhost, run, read results and triage failures, then optionally scale out on HyperExecute. Use when the user says \"run my Selenium / Playwright / Cypress tests on the cloud\", \"cross-browser\", \"run on LambdaTest / TestMu AI\", \"Selenium grid\", \"hub.lambdatest.com\", \"cdp.lambdatest.com\", \"lambdatest-cypress\", \"Safari / Edge / Firefox testing\", \"parallel browser runs\", or \"move my web tests to TestMu AI\". It runs tests that already exist, or an official sample when there are none; to write new tests, hand over to selenium-skill, playwright-skill, cypress-skill or webdriverio-skill.",
       "languages": [
         "JavaScript",
         "TypeScript",
@@ -1681,6 +1682,7 @@
           "web-automation-skill/reference/playbook.md",
           "web-automation-skill/reference/playwright.md",
           "web-automation-skill/reference/results-and-debugging.md",
+          "web-automation-skill/reference/samples.md",
           "web-automation-skill/reference/selenium.md",
           "web-automation-skill/reference/tunnel.md",
           "web-automation-skill/reference/webdriverio.md"
