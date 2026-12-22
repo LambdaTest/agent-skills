@@ -173,6 +173,22 @@ npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill
 
 Then ask: "Review my Playwright tests" or "This test fails one run in ten, find out why".
 
+## Kane CLI Skills: Test Any Site From a URL
+
+Paste a URL and let Kane CLI plan the tests and run them in a real browser. These run in agents that can run commands (Claude Code, Cursor, Codex, Gemini CLI).
+
+| Skill | Use it for |
+|-------|------------|
+| `test-coverage-teardown-skill` | Paste a URL and get a scored report: Kane CLI writes the test plan, runs every safe case in a real browser, failures are re-run, and the report gives a score out of 100, the site issues Kane confirmed, and coverage by scenario. Needs a free TestMu AI account (10,000 free credits); the agent signs you in. A copy-paste version is in its `prompt.md` |
+| `test-plan-from-url-skill` | Paste a URL, get a test plan from Kane CLI: scenarios with positive, negative and edge cases. Works with no account on the free Kane CLI trial. A copy-paste version is in its `prompt.md` |
+
+```bash
+npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill test-coverage-teardown-skill
+npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill test-plan-from-url-skill
+```
+
+Then ask: "Run a test coverage teardown of https://your-app.com" or "Write a test plan for https://your-app.com".
+
 ## Rook: Skills for Testing AI Agents
 
 [Rook](https://github.com/LambdaTest/rook) is the TestMu AI terminal tool that tests AI agents you own: it reads the agent's codebase, generates scenarios, invokes the agent for real and grades the evidence. Its coding-agent skill teaches Claude Code, Codex and Gemini CLI to drive Rook headlessly. It ships with its own installer rather than through `agentskillsforall`:
