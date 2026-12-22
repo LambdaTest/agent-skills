@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
   "name": "agent-skills",
-  "description": "Production-grade Agent Skills for Test Automation — 91 skills, 15+ languages, cloud and local execution",
+  "description": "Production-grade Agent Skills for Test Automation — 93 skills, 15+ languages, cloud and local execution",
   "repository": "https://github.com/LambdaTest/agent-skills",
-  "total_skills": 91,
+  "total_skills": 93,
   "categories": [
     "api-testing",
     "bdd-testing",
@@ -1687,6 +1687,43 @@
           "web-automation-skill/reference/tunnel.md",
           "web-automation-skill/reference/webdriverio.md"
         ]
+      }
+    },
+    {
+      "name": "test-coverage-teardown-skill",
+      "path": "test-coverage-teardown-skill",
+      "description": "Run a Test Coverage Teardown of a web app with Kane CLI. Paste a URL: KaneAI writes the test plan, Kane CLI runs every safe case in a real browser, and failures are run again so Kane's own verdict can separate a site issue from a test problem and a flaky test. The agent shows Kane's plan within two minutes, posts each result as it lands, and hands over a scored report (score out of 100, site issues, coverage by scenario) built from Kane's results. It adds no findings of its own. Needs a free TestMu AI account (10,000 free credits, no card); the agent asks the user to sign in when it starts. Works in agents that can run commands: Claude Code, Cursor, Codex, Gemini CLI. Use when the user gives a URL and asks for a test coverage teardown, a QA audit, \"what's broken on this site\", \"audit my app\", \"test this site\", or wants to see what Kane finds on a site.",
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "Python"
+      ],
+      "category": "e2e-testing",
+      "files": {
+        "skill_md": "test-coverage-teardown-skill/SKILL.md",
+        "reference": [
+          "test-coverage-teardown-skill/reference/app-login.md"
+        ],
+        "prompt": "test-coverage-teardown-skill/prompt.md",
+        "scripts": [
+          "test-coverage-teardown-skill/scripts/report.mjs"
+        ]
+      }
+    },
+    {
+      "name": "test-plan-from-url-skill",
+      "path": "test-plan-from-url-skill",
+      "description": "Paste a URL and get a test plan from KaneAI, with no sign-in needed. The agent reads the page, hands plain notes to Kane CLI, and Kane generates the test scenarios and test cases (positive, negative and edge). Works with no account on a free one-hour Kane CLI trial (100 credits) or with a TestMu AI account (10,000 free credits on sign-up). The plan is Kane's; the agent shows it unchanged, then offers to refine it, save it as runnable test files, or run one test in a real browser. Use when the user gives a URL and asks for a test plan, test cases, test scenarios, \"what should I test on this site\", \"write tests for this page\", or a QA checklist for a web app.",
+      "languages": [
+        "JavaScript",
+        "TypeScript",
+        "Python"
+      ],
+      "category": "e2e-testing",
+      "files": {
+        "skill_md": "test-plan-from-url-skill/SKILL.md",
+        "reference": [],
+        "prompt": "test-plan-from-url-skill/prompt.md"
       }
     }
   ]
