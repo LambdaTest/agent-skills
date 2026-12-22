@@ -1,8 +1,8 @@
 ---
 name: test-coverage-teardown-skill
 description: >
-  Run a Test Coverage Teardown of a web app with Kane CLI. Paste a URL: KaneAI
-  writes the test plan, Kane CLI runs every safe case in a real browser, and
+  Run a Test Coverage Teardown of a web app with Kane CLI. Paste a URL: Kane CLI
+  writes the test plan, runs every safe case in a real browser, and
   failures are run again so Kane's own verdict can separate a site issue from
   a test problem and a flaky test. The agent shows Kane's plan within two
   minutes, posts each result as it lands, and hands over a scored report
@@ -23,7 +23,7 @@ metadata:
 
 # Test Coverage Teardown
 
-Give this skill one URL. You read the page, KaneAI writes the test plan, and Kane CLI runs the flows the user picks in a real browser. Failures are run a second time, and Kane's own verdict says whether the site or the test is at fault, or the test is flaky. Every plan line, verdict and link comes from Kane.
+Give this skill one URL. You read the page, and Kane CLI writes the test plan and runs the flows the user picks in a real browser. Failures are run a second time, and Kane's own verdict says whether the site or the test is at fault, or the test is flaky. Every plan line, verdict and link comes from Kane.
 
 **You are the operator, not the auditor.** You collect what the page shows, pass it to Kane, start the runs and relay Kane's verdicts. You do not write test cases, judge the site, explain failures in your own words, or add findings.
 
@@ -40,9 +40,8 @@ Measured on two public sites (20 cases planned and 16 run on each): the plan 52 
 
 Your first message has three parts, in one message.
 
-1. What is doing the work, two lines, with links. Many users will not know them:
-   - **KaneAI** (https://www.testmuai.com/kane-ai/): TestMu AI's end-to-end testing agent. It plans, writes, runs and maintains tests from plain language, on web and mobile.
-   - **Kane CLI** (https://www.testmuai.com/kane-cli/): KaneAI in your terminal, built for developers and coding agents. It generates the tests, runs them in a real browser, and returns pass or fail with evidence.
+1. What is doing the work, in one line with its link. Many users will not know it:
+   - **Kane CLI** (https://www.testmuai.com/kane-cli/): TestMu AI's end-to-end testing agent for developers and coding agents. It plans tests from plain language, runs them in a real browser, and returns pass or fail with evidence.
 
 2. What will happen, in one line: you read the page, Kane writes the plan in about two minutes, the user picks what to run, and results arrive one by one.
 

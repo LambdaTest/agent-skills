@@ -54,7 +54,7 @@ const list = (l) => cases.filter((c) => c.label === l);
 
 // ---------- Markdown ----------
 let md = `# Test Coverage Teardown: ${host}\n\n`;
-md += `${r.url} · ${date} · planned by KaneAI, run with Kane CLI\n\n`;
+md += `${r.url} · ${date} · planned and run with Kane CLI\n\n`;
 md += `## Score: ${score === null ? "n/a" : score + " / 100"} (grade ${grade})\n\n${headline}\n\n`;
 md += `| | |\n|---|---|\n| Cases planned | ${planned} |\n| Run in a real browser | ${ran} |\n| Passed first time | ${passed} |\n| Flaky | ${flaky} |\n| Site issues confirmed by Kane | ${issues} |\n| Kane's tests that need repair | ${testProblems} |\n| Unclear (Kane's runs disagree) | ${unclear} |\n| Not run | ${notRun} |\n| Credits used | ${creditTotal ? Math.round(creditTotal) : "not recorded"} |\n\n`;
 md += `### How the score is worked out\n\n`;
@@ -90,7 +90,7 @@ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e7
 .pill{color:#fff;border-radius:999px;padding:2px 9px;font-size:12px;white-space:nowrap}.issue{background:#fff;border:1px solid #fecaca;border-left:4px solid #b91c1c;border-radius:10px;padding:14px 16px;margin:10px 0}
 .note{color:#6b7280;font-size:13px}code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:12px;word-break:break-all}a{color:#1d4ed8}ul{padding-left:20px}
 </style></head><body><main>
-<h1>Test Coverage Teardown: ${esc(host)}</h1><div class="meta">${esc(r.url)} · ${esc(date)} · planned by KaneAI, run with Kane CLI</div>
+<h1>Test Coverage Teardown: ${esc(host)}</h1><div class="meta">${esc(r.url)} · ${esc(date)} · planned and run with Kane CLI</div>
 <div class="top"><div><div class="score">${score === null ? "n/a" : score}<small> / 100</small></div><div class="grade">Grade ${grade}</div></div><div><b>${esc(headline)}</b><div class="note">The score covers the flows Kane planned from the pages that were read. It is not a score for the whole site.</div></div></div>
 <div class="stats">${stat(planned, "cases planned")}${stat(ran, "run in a real browser")}${stat(passed, "passed first time")}${stat(flaky, "flaky")}${stat(issues, "site issues confirmed")}${stat(testProblems + unclear, "tests needing repair")}${stat(notRun, "not run")}</div>
 <h2>How the score is worked out</h2><ul><li>Flow health, 70 points: ${pct(health)} of the ${verdicts} flows with a clear verdict are healthy (a flaky flow counts half). <b>${healthPts.toFixed(1)}</b></li><li>Coverage, 30 points: a clear verdict on ${verdicts} of ${planned} planned cases. <b>${coveragePts.toFixed(1)}</b></li><li>Confirmed site issues: minus 5 each, at most 20. <b>minus ${penalty}</b></li></ul>`;
