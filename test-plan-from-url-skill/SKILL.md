@@ -4,16 +4,17 @@ description: >
   Paste a URL and get a test plan from KaneAI, with no sign-in needed. The
   agent reads the page, hands plain notes to Kane CLI, and Kane generates the
   test scenarios and test cases (positive, negative and edge). Works with no
-  account on a free one-hour Kane CLI trial (100 credits) or with a TestMu AI
-  account (10,000 free credits on sign-up). The plan is Kane's; the agent shows
-  it unchanged, then offers to refine it, save it as runnable test files, or
-  run one test in a real browser. Use when the user gives a URL and asks for a
-  test plan, test cases, test scenarios, "what should I test on this site",
-  "write tests for this page", or a QA checklist for a web app.
+  account on the free one-hour Kane CLI trial (100 credits) or with a TestMu
+  AI account (10,000 free credits). The plan is Kane's; the agent shows it
+  unchanged, saves it as a test-plan file, then offers to refine it or run a
+  test in a real browser. Runs in agents that can run commands: Claude Code,
+  Cursor, Codex, Gemini CLI. Use when the user gives a URL and asks for a test
+  plan, test cases, test scenarios, "what should I test on this site", "write
+  tests for this page", or a QA checklist for a web app.
 license: MIT
 metadata:
   author: TestMu AI
-  version: "1.0"
+  version: "0.1"
   languages: Any
   category: e2e-testing
 ---
@@ -26,12 +27,16 @@ Give this skill one URL. You read the page and write down what is on it. KaneAI 
 
 ## Two ways to run it
 
-| | No account (trial) | TestMu AI account |
+| | Free trial (no account) | TestMu AI account |
 |---|---|---|
 | What it costs the user | Nothing, no sign-up | Nothing, a free sign-up |
 | Credits | 100, for one hour | 10,000 on a new account |
-| What fits | The plan. It used about 50 of the 100 credits when measured, so there is room for one change to it and nothing more | The plan, test files and browser runs |
-| Keeping the work | The user claims the trial | Saved to the user's account |
+| What fits | The plan, and usually one test run after it | The plan, changes to it, test files and browser runs |
+| Keeping the work | The user registers and claims the trial | Saved to the user's account |
+
+Measured on two public sites: a plan of 5 scenarios and 20 cases cost 50 credits on one and 141 on the other, saving a plan as test files 54 to 152, one test run 14 to 60 (about 26 on average). So a plan fits the trial on a simple site and can pass 100 credits on a larger one. On a trial, ask for a smaller plan (see Step 2): 4 scenarios and 16 cases cost 40 credits when measured, which leaves 60 for a change to the plan or one or two test runs. Let `kane-cli balance` decide every step after it.
+
+Call the no-account path "the free trial" and nothing else.
 
 ## Opening message: explain, then ask twice
 
@@ -45,14 +50,17 @@ Your first message has three parts, in one message.
 
 3. Two questions, each with a default, so the user can answer in a few words or just say "go":
 
-   > **1. Account.** (a) No account: a free one-hour trial with 100 credits. (b) Sign in, or create a free account: 10,000 credits, and the plan is saved to your account.
+   > **1. Do you have a TestMu AI account, or do you want to start with the free trial?**
+   > (a) **Start the free trial.** No sign-up, 100 credits, one hour. Enough for Kane's test plan.
+   > (b) **I have an account, or I'll create one.** Free at https://www.testmuai.com/register/, with 10,000 free credits. The plan is saved to your account and you can run it.
+   >
    > **2. Focus.** Is there a part of the site the plan should lean on, such as sign-up, search or checkout? Leave it blank and Kane covers what a new visitor depends on.
    >
-   > Say "go" and I'll use what you are already signed in to, or the trial if you are not, with no special focus.
+   > Say "go" for the defaults: <the account you are signed in to | the free trial>, with no special focus.
 
 Rules for the answers:
 
-- Run `kane-cli whoami` before you ask. If the user is already signed in, skip question 1 and say which account you will use.
+- Run `kane-cli whoami` before you ask. If the user is already signed in, name that account in (b) and make it the default. If they are not, the default is the free trial.
 - If the user says they already have a TestMu AI account, use it. A trial's work is not moved into an account that already exists.
 - Wait for the answer. Ask nothing else before Kane generates the plan.
 
@@ -61,7 +69,7 @@ Rules for the answers:
 Do these yourself. Stop and tell the user if one fails.
 
 - `kane-cli --version` is 0.10.19 or later. If Kane CLI is missing or older, ask before running `npm install -g @testmuai/kane-cli@latest`.
-- **Trial (1a):** run `kane-cli --help --free-onboarding --agent` and follow the steps it prints. Keep `claim_url`, `claim_expires_at` and the trial's `expires_at`. Pass the access token to `kane-cli login --token-stdin --identity test-plan` on stdin. Never print the token, write it to a file or put it in the chat.
+- **Free trial (1a):** run `kane-cli --help --free-onboarding --agent` and follow the steps it prints. Keep `claim_url`, `claim_expires_at` and the trial's `expires_at`. Send the proof-of-work `nonce` as a string, not a number. Pass the access token to `kane-cli login --token-stdin --identity test-plan` on stdin. Never print the token, write it to a file or put it in the chat.
 - **Account (1b):** offer to open the sign-in page, then run `kane-cli login --oauth` and wait for the user to finish in the browser. With no browser on the machine, ask the user to run `kane-cli login` in their own terminal. A new account is free: https://www.testmuai.com/register/
 - `kane-cli balance`, and tell the user the credits they start with.
 
@@ -94,6 +102,8 @@ kane-cli generate "Test plan for <url>. Cover the flows a new visitor depends on
   --scenario-limit 5 --per-scenario-limit 5 --agent
 ```
 
+On a trial, use `--scenario-limit 4 --per-scenario-limit 4` so the plan stays inside the 100 credits.
+
 Keep the **request id** from the output; every later command needs it. Save it in `.test-plan/<host>/request.json`.
 
 If the turn ends with a question from Kane instead of a plan, that is normal. Pass the question to the user in Kane's words, then send their answer back:
@@ -112,20 +122,35 @@ Show the whole plan in one message, unchanged:
 
 Do not merge, drop, reorder or reword cases, and do not add priorities or estimates.
 
+Then save the same plan as `.test-plan/<host>/test-plan.md`: a title line with the site and date, Kane's totals, the scenarios and their case tables, and a last line "Planned by KaneAI through Kane CLI. Nothing has been run yet." Tell the user the file path. This is the document they keep or share.
+
 ## Step 4: One next step
 
-Ask once, then act on the answer. On a trial, offer only choice 1 (once) and choice 5, then go to "Finishing on a trial":
+Ask once, then act on the answer. On a trial, offer only choices 1 (once), 3 and 5, and check `kane-cli balance` before each:
 
-1. **Change the plan.** The user says what to add, drop or focus on, in their own words. Pass it on with `kane-cli generate "<their words>" --refine --req <request id> --agent` and show the new plan as in Step 3. This can repeat.
-2. **Save it as test files.** `kane-cli generate --save --req <request id> --agent` writes the functional cases as `_test.md` files under `.testmuai/tests/`. Say how many files were written and where. Saving uses credits (about 54 when measured), so it needs an account: on a trial the balance does not cover it after the plan.
-3. **Run one test now.** Save first, let the user pick a case, then run it in a real browser:
+1. **Change the plan.** The user says what to add, drop or focus on, in their own words. Pass it on with `kane-cli generate "<their words>" --refine --req <request id> --agent`, show the new plan as in Step 3, and update the saved file. On an account this can repeat.
+2. **Save it as test files.** `kane-cli generate --save --req <request id> --agent` writes the functional cases as `_test.md` files under `.testmuai/tests/`. Say how many files were written and where. Saving costs about as much as the plan did, so it needs an account.
+3. **Run one test now.** The user picks a case; do not run one that would write data to a site that is not theirs.
+   - On an account, save first, then `kane-cli testmd run <path to the chosen _test.md> --headless --agent`.
+   - On a trial, do not save. If the balance is 28 or more, write one test file yourself with Kane's wording unchanged and run that:
 
-   ```bash
-   kane-cli testmd run <path to the chosen _test.md> --headless --agent
-   ```
+     ```markdown
+     ---
+     url: <the page this case starts on>
+     mode: testing
+     max_steps: 30
+     timeout: 300
+     variables: {}
+     ---
 
-   Wait for the final event and the exit code. Give Kane's result, the credits used and the share link Kane returns. The first run of a test takes a few minutes and costs more than later replays. A test run used 17 to 27 credits when measured, so check `kane-cli balance` before starting one on a trial. Never start a step the balance cannot cover: check `kane-cli balance` first.
-4. **Run the whole plan.** Hand over to the Test Coverage Teardown skill (`test-coverage-teardown-skill`), where Kane CLI runs the flows in a real browser and re-checks the failures. This needs a TestMu AI account.
+     # <case title, as Kane wrote it>
+
+     ## Step 1
+     <case title and its expected result, as Kane wrote them>
+     ```
+
+   Wait for the final event and the exit code. Give Kane's verdict, Kane's reason, the credits used and the evidence link, or the `kane-cli evidence serve <path>` command if Kane returned only a local file.
+4. **Run the whole plan and get a scored report.** Hand over to the Test Coverage Teardown skill (`test-coverage-teardown-skill`). This needs a TestMu AI account.
 5. **Stop here.**
 
 ## Checkpoints on a trial
@@ -150,7 +175,7 @@ One line each, once, at the moment it applies:
 
 ## Agents without a terminal
 
-Kane CLI needs a terminal, so this skill runs in coding agents such as Claude Code, Codex CLI, Gemini CLI and Cursor. In a chat app with no terminal you cannot reach Kane. Say so in one line, then offer a draft: write the plan yourself in the same shape as Step 3, put "Draft by the assistant, not generated by KaneAI" as its first line, and close with how to get Kane's own plan: install Kane CLI and paste the same request into a coding agent.
+Kane CLI needs a terminal, so this skill runs in agents that can run commands, such as Claude Code, Codex, Gemini CLI and Cursor. In a chat app with no terminal you cannot reach Kane. Say so in one line, then offer a draft: write the plan yourself in the same shape as Step 3, put "Draft by the assistant, not generated by KaneAI" as its first line, and close with how to get Kane's own plan: install Kane CLI and paste the same request into a coding agent.
 
 ## Setting up Kane CLI
 
