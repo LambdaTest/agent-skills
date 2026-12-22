@@ -5,7 +5,7 @@ For full device catalog, capabilities, and LT:Options reference, see [shared/tes
 ## Install LambdaTest Service
 
 ```bash
-npm install @wdio/lambdatest-service --save-dev
+npm install wdio-lambdatest-service --save-dev
 ```
 
 ## Configuration

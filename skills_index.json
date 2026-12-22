@@ -78,7 +78,10 @@
       "category": "api-testing",
       "files": {
         "skill_md": "api-skill/api-designer/SKILL.md",
-        "reference": []
+        "reference": [
+          "api-skill/api-designer/reference/domains.md",
+          "api-skill/api-designer/reference/testmu_example.md"
+        ]
       }
     },
     {
@@ -111,7 +114,9 @@
       "category": "api-testing",
       "files": {
         "skill_md": "api-skill/popular-api-fetcher/SKILL.md",
-        "reference": []
+        "reference": [
+          "api-skill/popular-api-fetcher/reference/testmu-hyperexecute-api.md"
+        ]
       }
     },
     {

@@ -84,18 +84,19 @@ GET  /Recordings/{sid}         — get call recording
 HyperExecute is an AI-native test orchestration platform. Use these endpoints when the user is building CI/CD integrations or test dashboards:
 
 ```
-Base URL: https://api.lambdatest.com/hyperexecute/api/v1
+Base URL: https://api.hyperexecute.cloud
 Auth: Basic base64(username:access_key)
 
-GET  /jobs                     — list all HyperExecute jobs
-GET  /jobs/{jobId}             — job details (status, tasks, duration)
-POST /jobs/{jobId}/abort       — abort a running job
-GET  /jobs/{jobId}/tasks       — list tasks within a job
-GET  /jobs/{jobId}/artifacts   — download test artifacts (reports, logs, videos)
-GET  /jobs/{jobId}/report      — downloadable HTML test report
+GET  /v1.0/jobs                        - list jobs of the organization
+GET  /v2.0/job/{jobID}                 - job status, task list and counts
+PUT  /v1.0/job/{jobNumber}/abort       - abort a running job (takes the job number)
+GET  /v2.0/job/{jobID}/sessions        - per-test results of a job
+GET  /v2.0/stage/{taskID}              - stages of a task; stage logs at /v1.0/stage/{stageID}/logs
+GET  /v2.0/job/{jobID}/artefacts       - artifact metadata; download at /v2.0/artefacts/{jobID}/download?name=
+GET  /v1.0/categorizederrors?taskId=   - AI RCA for a task
 ```
 
-See `references/testmu-hyperexecute-api.md` for full specs including request/response bodies.
+See `reference/testmu-hyperexecute-api.md` for all documented endpoints (including scenarios, browsers and secrets) with parameters, response fields and doc links.
 
 ---
 

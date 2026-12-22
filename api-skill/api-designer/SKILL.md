@@ -125,9 +125,9 @@ Choose based on context:
 
 ## Domain Reference Cheatsheet
 
-Read `references/domains.md` for pre-built resource lists per domain (hotel booking, e-commerce, social media, etc.) to accelerate endpoint generation without missing obvious resources.
+Read `reference/domains.md` for pre-built resource lists per domain (hotel booking, e-commerce, social media, etc.) to accelerate endpoint generation without missing obvious resources.
 
-Read `references/testmu_example.md` for generating API structure and providing examples.
+Read `reference/testmu_example.md` for generating API structure and providing examples.
 
 ---
 
