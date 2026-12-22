@@ -11,9 +11,9 @@ description: >
   "run my tests on real devices", "real device cloud", "upload my APK / IPA",
   "run Espresso / XCUITest on TestMu", "test my app on a real iPhone / Pixel /
   Galaxy", "lt://APP", "isRealMobile", "App Automation", or "move my mobile
-  tests to TestMu AI / LambdaTest". It runs tests that already exist; to
-  write new tests, hand over to appium-skill, espresso-skill, xcuitest-skill
-  or flutter-testing-skill.
+  tests to TestMu AI / LambdaTest". It runs tests that already exist, or an
+  official sample when there are none; to write new tests, hand over to
+  appium-skill, espresso-skill, xcuitest-skill or flutter-testing-skill.
 license: MIT
 metadata:
   author: TestMu AI
@@ -24,7 +24,7 @@ metadata:
 
 # Run Tests on TestMu AI Real Devices
 
-You take a test suite the user already has and get it running on real phones on TestMu AI (formerly LambdaTest), one step at a time, with the smallest possible change to their project. You are a **runner**, not an author: never rewrite test logic. If the user has no tests yet, or wants new ones, hand over to `appium-skill`, `espresso-skill`, `xcuitest-skill` or `flutter-testing-skill` and come back here to run them.
+You take a test suite the user already has and get it running on real phones on TestMu AI (formerly LambdaTest), one step at a time, with the smallest possible change to their project. You are a **runner**, not an author: never rewrite test logic. If the user has no tests yet, first offer an official TestMu AI sample (Step 1). To write their own tests, hand over to `appium-skill`, `espresso-skill`, `xcuitest-skill` or `flutter-testing-skill` and come back here to run them.
 
 `<skill dir>` below is the folder that holds this `SKILL.md`. Its scripts need Node.js 18 or later and nothing else.
 
@@ -82,6 +82,8 @@ It prints the routes it found, built artifacts, files that already point at Test
 | `mobile-web` | A browser test on a real phone: Appium (Chrome / Safari) or Playwright | `reference/mobile-web.md` |
 
 If `alreadyOnTestMu` lists files, the project is partly set up: read them first and fix what is there instead of adding a second setup. If more than one route fits (an Appium suite and an Espresso module), ask which one to run first.
+
+**No tests yet?** When detect prints `"noTestsFound": true`, or the user says they have no app or tests, say so and offer: "Try an official TestMu AI sample in Java, Python or JavaScript?" (Android by default; iOS is experimental). On yes, follow `reference/samples.md`: `lt.mjs samples --lang <lang>` gives the entry, then you check its tools, clone it to `~/testmu-ai-samples/<id>`, upload the sample app, pick one device, apply its listed fixups with `lt.mjs samples --id <id> --apply <dir>`, install, and continue at Step 7 (run card and one yes). After the result, offer: "Now point me at your own tests, or write tests with `appium-skill`?"
 
 ### Step 2. Build the artifacts
 
@@ -165,7 +167,7 @@ Then:
 Read `reference/results-and-debugging.md`. In short:
 
 - Framework builds: `node "<skill dir>/scripts/lt.mjs" build <build_id> --framework` lists every test with status, retries and duration. Poll every 30 to 60 seconds until no test is queued or running.
-- Appium builds: `lt.mjs build <build_id>` and `lt.mjs sessions --build <build_id>`; one session's logs with `lt.mjs session <test_id> --log command|appium|network|devicelog`.
+- Appium builds: `lt.mjs builds` (latest, to find a build by name), `lt.mjs build <build_id>` and `lt.mjs sessions --build <build_id>`; one session's logs with `lt.mjs session <test_id> --log command|appium|network|devicelog`.
 - With the TestMu AI MCP server connected, ask its Automation tool for the failure reason of a test ID. It reads app automation tests too.
 - Dashboard: https://appautomation.lambdatest.com/build (video, device logs, network logs per test).
 
@@ -196,6 +198,7 @@ Offer one or two, not all:
 | File | Read it when |
 |------|--------------|
 | `reference/playbook.md` | Worked examples end to end, CI, the debugging table |
+| `reference/samples.md` | No tests yet: run an official sample |
 | `reference/appium.md` | Route `appium` |
 | `reference/framework-runs.md` | Routes `espresso`, `xcuitest`, `flutter` |
 | `reference/maestro.md` | Route `maestro` |

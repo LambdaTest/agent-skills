@@ -1,6 +1,6 @@
 {
   "name": "@testmuai/real-device-skill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Installs the TestMu AI real-device skill, so your AI coding agent can run your existing Appium, Espresso, XCUITest, Flutter, Maestro and mobile web tests on real Android and iOS devices, step by step.",
   "type": "module",
   "bin": {

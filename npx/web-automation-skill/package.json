@@ -1,6 +1,6 @@
 {
   "name": "@testmuai/web-automation-skill",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Installs the TestMu AI web automation skill, so your AI coding agent can run your existing Selenium, Playwright, Cypress and WebdriverIO tests on the TestMu AI cloud browser grid quickly, with HyperExecute as an optional next step.",
   "type": "module",
   "bin": {

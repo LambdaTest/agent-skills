@@ -10,13 +10,19 @@
 //   node lt.mjs upload-framework <file> --type espresso-android|xcuit-ios|flutter-android|flutter-ios [--name <name>]
 //   node lt.mjs run <espresso|xcui|flutter-android|flutter-ios> --suite lt://... [--app lt://...]
 //        --device "Pixel 8-14" [--device ...] [--build <name>] [--tunnel <tunnelName>] [--set key=value ...]
+//   node lt.mjs builds [--limit 10]
 //   node lt.mjs build <build_id> [--framework]
 //   node lt.mjs sessions --build <build_id>
 //   node lt.mjs session <session_id> [--log command|appium|network|devicelog]
+//   node lt.mjs samples [--lang java|python|javascript] [--platform android|ios] [--id <id>] [--json]
+//        Official sample projects for users with no app or tests yet (no network, no credentials).
+//   node lt.mjs samples --id <id> --apply <clone dir> --set APP_ID=lt://... --set DEVICE_NAME=... --set PLATFORM_VERSION=...
+//        Applies the sample's fixups; changes nothing unless every find string matches exactly once.
 import * as fs from "node:fs";
 import { readFile, stat } from "node:fs/promises";
-import { basename } from "node:path";
+import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { SAMPLES } from "./samples.mjs";
 
 const EU = (process.env.LT_REGION || "").toLowerCase() === "eu";
 const host = (name) => `https://${EU ? "eu-" : ""}${name}.lambdatest.com`;
@@ -152,6 +158,60 @@ export function buildRunBody(kind, args) {
   return body;
 }
 
+const LANGS = { java: "java", python: "python", py: "python", javascript: "javascript", js: "javascript", node: "javascript" };
+
+export function selectSamples(args, samples = SAMPLES) {
+  const lang = typeof args.lang === "string" ? LANGS[args.lang.toLowerCase()] : undefined;
+  if (args.lang !== undefined && !lang) fail("--lang must be java, python or javascript");
+  const platform = typeof args.platform === "string" ? args.platform.toLowerCase() : undefined;
+  if (args.platform !== undefined && !["android", "ios"].includes(platform)) fail("--platform must be android or ios");
+  if (args.id !== undefined && !samples.some((x) => x.id === args.id)) fail(`no sample "${args.id}". Known: ${samples.map((x) => x.id).join(", ")}`);
+  return samples.filter((x) => (!lang || x.language === lang) && (!platform || x.platform === platform) && (args.id === undefined || x.id === args.id));
+}
+
+export function formatSample(x) {
+  const lines = [
+    `${x.id}${x.default ? `   (default for ${x.language})` : ""}`,
+    `  Repo:     ${x.repo} (branch ${x.branch})${x.subdir ? `, folder ${x.subdir}` : ""}`,
+    `  Needs:    ${x.requires.join(", ")}`,
+    `  Install:  ${x.install}`,
+    `  Run:      ${x.run}`,
+  ];
+  if (x.app) lines.push(`  App:      node lt.mjs upload-app ${x.app.url} --custom-id ${x.app.customId}`);
+  lines.push(`  Build:    "${x.build}" (find it with: node lt.mjs builds)`);
+  lines.push(`  Fixups:   ${x.fixups.length ? x.fixups.map((f) => `${f.file}: ${f.why}`).join("\n            ") : "none"}`);
+  for (const n of x.notes) lines.push(`  Note:     ${n}`);
+  return lines.join("\n");
+}
+
+const TOKEN = /\{([A-Z_]+)\}/g;
+
+// All or nothing: every find string must occur exactly once, every {TOKEN} must have a safe value.
+export function applyFixups(dir, sample, values) {
+  const base = sample.subdir ? join(dir, sample.subdir) : dir;
+  const problems = [];
+  for (const [k, v] of Object.entries(values)) {
+    if (/["'`\\\r\n]/.test(v)) problems.push(`${k} must not contain quotes, backslashes or line breaks`);
+  }
+  if (values.APP_ID !== undefined && !/^lt:\/\/\S+$/.test(values.APP_ID)) problems.push("APP_ID must be the lt://... ID printed by upload-app");
+  const files = new Map();
+  for (const f of sample.fixups) {
+    const path = join(base, f.file);
+    if (!files.has(path)) {
+      try { files.set(path, fs.readFileSync(path, "utf8")); } catch { problems.push(`${f.file}: file not found in ${base}`); continue; }
+    }
+    const text = files.get(path);
+    const count = text.split(f.find).length - 1;
+    if (count !== 1) { problems.push(`${f.file}: expected "${f.find}" once, found it ${count} times`); continue; }
+    const missing = [...f.replace.matchAll(TOKEN)].map((m) => m[1]).filter((t) => values[t] === undefined);
+    if (missing.length) { problems.push(`${f.file}: needs --set ${missing.map((t) => `${t}=...`).join(" --set ")}`); continue; }
+    files.set(path, text.replace(f.find, () => f.replace.replace(TOKEN, (_, t) => values[t])));
+  }
+  if (problems.length) return { ok: false, problems };
+  for (const [path, text] of files) fs.writeFileSync(path, text);
+  return { ok: true, changed: [...files.keys()] };
+}
+
 export function pickId(data) {
   const keys = ["app_url", "appUrl", "app_id", "appId", "buildId", "build_id", "BuildID", "buildID", "id"];
   const seen = [];
@@ -226,6 +286,8 @@ async function main() {
       console.log(`Dashboard: ${URLS.dashboard}`);
       return;
     }
+    case "builds":
+      return print(await call("GET", `${URLS.mobile}/builds?limit=${/^\d+$/.test(String(args.limit)) ? args.limit : 10}`));
     case "build": {
       if (!target) fail("give the build ID");
       const url = args.framework
@@ -244,8 +306,29 @@ async function main() {
       const suffix = args.log ? `/log/${args.log}` : "";
       return print(await call("GET", `${URLS.mobile}/sessions/${encodeURIComponent(target)}${suffix}`));
     }
+    case "samples": {
+      const list = selectSamples(args);
+      if (typeof args.apply === "string") {
+        if (list.length !== 1 || typeof args.id !== "string") fail("--apply needs --id <sample id>");
+        const values = {};
+        for (const pair of args.set) {
+          const i = String(pair).indexOf("=");
+          if (i < 1) fail(`--set expects KEY=value, got "${pair}"`);
+          values[pair.slice(0, i)] = pair.slice(i + 1);
+        }
+        const r = applyFixups(args.apply, list[0], values);
+        if (!r.ok) fail(`no file changed.\n  ${r.problems.join("\n  ")}\nIf a find string is missing, the sample changed upstream or the fixups were already applied (git -C <clone dir> checkout -- . restores the originals).`);
+        console.log(`Applied ${list[0].fixups.length} fixup(s) to ${r.changed.length} file(s):\n  ${r.changed.join("\n  ")}`);
+        return;
+      }
+      if (args.json) return print(list);
+      if (!list.length) return console.log("No sample matches these filters.");
+      console.log(`Official TestMu AI Appium samples (${list.length}). Clone one, apply its fixups, install, run.\n`);
+      console.log(list.map(formatSample).join("\n\n"));
+      return;
+    }
     default:
-      console.log("Usage: node lt.mjs <check|devices|apps|upload-app|upload-framework|run|build|sessions|session> ...\nSee the header of this file for options.");
+      console.log("Usage: node lt.mjs <check|devices|apps|upload-app|upload-framework|run|builds|build|sessions|session|samples> ...\nSee the header of this file for options.");
       if (cmd && cmd !== "--help" && cmd !== "help") process.exitCode = 1;
   }
 }

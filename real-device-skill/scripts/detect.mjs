@@ -106,9 +106,10 @@ export function detect(root) {
     alreadyOnTestMu: already,
     localhostReferences: localRefs,
     ci,
+    noTestsFound: routes.length === 0,
     nextStep: routes.length
       ? `Confirm the route with the user: ${routes.map((r) => r.route).join(", ")}`
-      : "No mobile test framework found. Ask the user what they want to run (Appium, Espresso, XCUITest, Flutter, Maestro or mobile web).",
+      : "No mobile tests found. Offer an official TestMu AI sample (lt.mjs samples, reference/samples.md), or ask where the tests are (Appium, Espresso, XCUITest, Flutter, Maestro or mobile web).",
   };
 }
 
