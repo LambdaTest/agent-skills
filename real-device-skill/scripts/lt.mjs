@@ -25,14 +25,24 @@ import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { SAMPLES } from "./samples.mjs";
 
-const EU = (process.env.LT_REGION || "").toLowerCase() === "eu";
+const STAGE = process.env.TESTMUAI_ENV === "stage";
+const EU = !STAGE && (process.env.LT_REGION || "").toLowerCase() === "eu";
 const host = (name) => `https://${EU ? "eu-" : ""}${name}.lambdatest.com`;
-export const URLS = {
-  manual: host("manual-api"),
-  mobile: `${host("mobile-api")}/mobile-automation/api/v1`,
-  framework: `${host("mobile-api")}/framework/v1`,
-  dashboard: "https://appautomation.lambdatest.com/build",
-};
+const STAGE_HOST = "lambdatestinternal.com";
+export const URLS = STAGE
+  ? {
+      manual: `https://stage-app-api.${STAGE_HOST}`,
+      mobile: `https://stage-mobile-api.${STAGE_HOST}/mobile-automation/api/v1`,
+      framework: `https://stage-mobile-api.${STAGE_HOST}/framework/v1`,
+      dashboard: `https://stage-appautomation.${STAGE_HOST}/build`,
+    }
+  : {
+      manual: host("manual-api"),
+      mobile: `${host("mobile-api")}/mobile-automation/api/v1`,
+      framework: `${host("mobile-api")}/framework/v1`,
+      dashboard: "https://appautomation.lambdatest.com/build",
+    };
+const HUB = { prod: "mobile-hub.lambdatest.com", stage: `stage-mobile-hub.${STAGE_HOST}` };
 export const FRAMEWORK_RUNS = {
   espresso: { path: "espresso/build", needsApp: true },
   xcui: { path: "xcui/build", needsApp: true },
@@ -243,6 +253,7 @@ export function applyFixups(dir, sample, values) {
     if (missing.length) { problems.push(`${f.file}: needs --set ${missing.map((t) => `${t}=...`).join(" --set ")}`); continue; }
     files.set(path, text.replace(f.find, () => f.replace.replace(TOKEN, (_, t) => values[t])));
   }
+  if (STAGE) for (const [path, text] of files) files.set(path, text.split(HUB.prod).join(HUB.stage));
   if (problems.length) return { ok: false, problems };
   for (const [path, text] of files) fs.writeFileSync(path, text);
   return { ok: true, changed: [...files.keys()] };

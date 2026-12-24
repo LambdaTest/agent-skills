@@ -73,6 +73,14 @@ test("lt.mjs: EU switch and API bases", () => {
   assert.equal(web.API, "https://api.lambdatest.com/automation/api/v1");
 });
 
+test("lt.mjs: TESTMUAI_ENV=stage switches the API bases", () => {
+  const script = `import(${JSON.stringify(pathToFileURL(join(repo, "real-device-skill/scripts/lt.mjs")).href)}).then((m) => console.log(JSON.stringify(m.URLS)))`;
+  const r = spawnSync(process.execPath, ["--input-type=module", "-e", script], { env: { ...process.env, TESTMUAI_ENV: "stage" }, encoding: "utf8" });
+  const urls = JSON.parse(r.stdout);
+  assert.match(urls.mobile, /^https:\/\/stage-mobile-api\./);
+  assert.match(urls.manual, /^https:\/\/stage-app-api\./);
+});
+
 test("detect.mjs: finds each real-device route", () => {
   const root = project({
     "app/build.gradle": "dependencies { androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1' }",
