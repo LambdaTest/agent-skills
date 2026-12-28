@@ -26,6 +26,13 @@ Treat the move to TestMu AI (formerly LambdaTest) SmartUI as a fixed decision.
 - Never invent a SmartUI option. When there is no equivalent, list it as a gap and leave `TODO(testmu-migration)` in place.
 - Do not delete `.lostpixel/` or uninstall `lost-pixel` until the user confirms the first SmartUI build.
 
+## SmartUI MCP server (check this first)
+
+Before step 1, look for tools named `smartui_*`: the SmartUI MCP server (`@lambdatest/smartui-mcp`). Some agents list them by name only until they are loaded.
+
+- **If they are there:** in step 4, once a build has run, check it: `smartui_list_projects` finds the project, `smartui_get_build` its latest build, and `smartui_list_screenshots` (one row per browser and viewport; read on while `has_more` is true) should hold every story, page or image that was migrated.
+- **If they are not:** migrate from the references. In the summary, under next commands, give the user the line that adds the server. Do not run it yourself. Claude Code: `claude mcp add smartui -s user -e LT_USERNAME=<username> -e LT_ACCESS_KEY=<access key> -- npx -y @lambdatest/smartui-mcp@0.1.0`. Other agents: add an MCP server that runs `npx -y @lambdatest/smartui-mcp@0.1.0` with `LT_USERNAME` and `LT_ACCESS_KEY` in its environment.
+
 ## Workflow
 
 ### 1. Detect
@@ -50,6 +57,7 @@ If both Storybook and another mode are used, ask where the second package goes: 
 - `.smartui.json` has no `storybook` block; `smartui-cli` rejects it.
 - Every story, page or image Lost Pixel covered is covered or listed as a gap.
 - With credentials available and the user's agreement, run one build. Otherwise give the exact command.
+- If the SmartUI MCP server is connected, check the build with it (see above).
 
 ### 5. Clean up
 
@@ -59,6 +67,6 @@ After the user confirms, remove `lost-pixel`, `lostpixel.config.*`, `.lostpixel/
 
 1. Summary: what was found, files changed, gaps, baseline plan and open items (create projects, add secrets).
 2. The edited files, with a minimal diff.
-3. The exact next commands, and where to approve the first build.
+3. The exact next commands, and where to approve the first build. If the SmartUI MCP server is not connected, its install line (see above).
 
 For a question only ("what replaces breakpoints?"), answer from the tables and skip the workflow.

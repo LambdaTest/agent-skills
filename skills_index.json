@@ -1553,6 +1553,9 @@
         "reference": [
           "lost-pixel-migration-skill/reference/lost-pixel.md",
           "lost-pixel-migration-skill/reference/smartui-target.md"
+        ],
+        "scripts": [
+          "lost-pixel-migration-skill/scripts/stories-to-urls.mjs"
         ]
       }
     },
