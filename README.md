@@ -148,6 +148,7 @@ These skills migrate an existing suite from another testing cloud or tool to Tes
 | `lowcode-tools-migration-skill` | Low-code and AI testing tools (Katalon, Testim, mabl, testRigor, ACCELQ and others) to KaneAI |
 | `percy-migration-skill` | Percy visual testing to SmartUI |
 | `applitools-migration-skill` | Applitools Eyes visual testing to SmartUI |
+| `lost-pixel-migration-skill` | Lost Pixel visual testing to SmartUI |
 
 ```bash
 npx agentskillsforall add https://github.com/LambdaTest/agent-skills.git --skill browserstack-migration-skill
