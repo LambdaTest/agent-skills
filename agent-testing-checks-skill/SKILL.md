@@ -76,9 +76,10 @@ Evals against a mocked model or a copied prompt do not test the agent your users
 
 ```bash
 rook doctor                 # check the setup and sign-in
+rook scan . --json          # list security problems in the project's files, no credits (Rook 0.3.0 or newer)
 rook explore . --json       # discover the agents in this codebase
 rook agent use <id>         # select the agent under test
-rook generate --json        # generate scenarios for it
+rook generate --total 10 --json   # generate at most 10 scenarios for it
 rook profile add <name> --command '<how the agent is invoked>'   # tell Rook how to call the agent
 rook profile test --goal "Say hello and nothing else."           # confirm the profile reaches it
 rook run --local --json     # invoke the agent and grade the evidence, result kept local
@@ -89,7 +90,7 @@ If no project is selected, Rook asks for one: `rook project use <id>` or `rook p
 
 - `rook explore`, `rook generate`, `rook profile add` and `rook run` spend credits. Tell the user before you run them.
 - A run reaches the real agent. Check which of its tools write, use staging, and get the user's go-ahead for any real effects.
-- A finished run exits 0 even when scenarios fail. Gate on the verdicts in `rook report --json`, not on the exit code.
+- A finished run exits 2 when a scenario failed (0 before Rook 0.1.26). Read the verdicts in `rook report <run-id> --json` for the reasons, not only the exit code.
 - After `rook generate`, compare the scenarios with the table in section 2 and name the areas that have none.
 
 The full command set, profiles, CI recipe and verdict rules are in `rook-skill`. Read it before going beyond the commands above.
