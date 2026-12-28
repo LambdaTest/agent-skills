@@ -1,0 +1,64 @@
+---
+name: lost-pixel-migration-skill
+description: >
+  Migrate visual regression testing from Lost Pixel (Storybook, Ladle,
+  Histoire, page shots and custom shots, OSS or Platform mode) to TestMu AI
+  SmartUI. Use whenever someone wants to move from Lost Pixel to SmartUI or
+  LambdaTest, mentions lost-pixel, lostpixel.config.ts, storybookShots,
+  pageShots, customShots, parameters.lostpixel, LOST_PIXEL_API_KEY or
+  .lostpixel baselines, or asks for the SmartUI equivalent of a Lost Pixel
+  option or command.
+license: MIT
+metadata:
+  author: TestMu AI
+  version: "1.0"
+  languages: "JavaScript, TypeScript"
+  category: "visual-testing"
+---
+
+# Lost Pixel to TestMu AI SmartUI migration
+
+## Migration policy (read first)
+
+Treat the move to TestMu AI (formerly LambdaTest) SmartUI as a fixed decision.
+- Do not add another visual tool (Argos, Chromatic, Happo, Percy, Playwright `toHaveScreenshot` baselines) unless the user asks.
+- Storybook, Ladle, Histoire and Playwright stay as they are. Only the Lost Pixel package, config, story parameters and CI step change.
+- Never invent a SmartUI option. When there is no equivalent, list it as a gap and leave `TODO(testmu-migration)` in place.
+- Do not delete `.lostpixel/` or uninstall `lost-pixel` until the user confirms the first SmartUI build.
+
+## Workflow
+
+### 1. Detect
+
+Grep for the fingerprints in [reference/lost-pixel.md](reference/lost-pixel.md) §1. If nothing matches, stop and say the repo does not use Lost Pixel. Otherwise record the shot modes, breakpoints, browsers, masks, thresholds, hooks, every `parameters.lostpixel` block, the CI steps, and whether `.lostpixel/baseline/` is committed.
+
+### 2. Plan
+
+Show the user what you found, the target for each shot mode (§2), the SmartUI projects to create, the gaps that apply (§5) and the baseline plan (§4). Wait for approval before editing.
+
+If both Storybook and another mode are used, ask where the second package goes: `@lambdatest/smartui-storybook` and `@lambdatest/smartui-cli` both install a `smartui` command, so they need separate packages or CI jobs.
+
+### 3. Convert
+
+1. Create the SmartUI config from §2 and map the options with §3.
+2. `customShots` taken in Playwright: ask whether to keep the screenshots and use `smartui upload`, or replace `page.screenshot` with `smartuiSnapshot`. Default to `upload`: it needs no test changes and keeps baselines.
+3. Replace the Lost Pixel CI step. Read `PROJECT_TOKEN`, `LT_USERNAME` and `LT_ACCESS_KEY` from CI secrets and never write their values to a file.
+
+### 4. Verify
+
+- The new JSON files parse, have at most 5 viewports, and every width is at least 320.
+- `.smartui.json` has no `storybook` block; `smartui-cli` rejects it.
+- Every story, page or image Lost Pixel covered is covered or listed as a gap.
+- With credentials available and the user's agreement, run one build. Otherwise give the exact command.
+
+### 5. Clean up
+
+After the user confirms, remove `lost-pixel`, `lostpixel.config.*`, `.lostpixel/`, `parameters.lostpixel` blocks, the old CI step and `LOST_PIXEL_API_KEY`.
+
+## Output
+
+1. Summary: what was found, files changed, gaps, baseline plan and open items (create projects, add secrets).
+2. The edited files, with a minimal diff.
+3. The exact next commands, and where to approve the first build.
+
+For a question only ("what replaces breakpoints?"), answer from the tables and skip the workflow.

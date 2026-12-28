@@ -1,0 +1,23 @@
+{
+  "skill": "lost-pixel-migration-skill",
+  "evals": [
+    {
+      "id": "lpx-01",
+      "category": "basic",
+      "query": "Migrate our Lost Pixel Storybook tests to SmartUI",
+      "expected": ["smartui-storybook", "PROJECT_TOKEN", "viewports"]
+    },
+    {
+      "id": "lpx-02",
+      "category": "baselines",
+      "query": "Can we keep our .lostpixel/baseline images from customShots?",
+      "expected": ["smartui upload", "--ignoreResolutions"]
+    },
+    {
+      "id": "lpx-03",
+      "category": "negative",
+      "query": "Write a new SmartUI test for the home page from scratch",
+      "expected": ["should NOT activate"]
+    }
+  ]
+}

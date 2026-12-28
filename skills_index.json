@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
   "name": "agent-skills",
-  "description": "Production-grade Agent Skills for Test Automation — 93 skills, 15+ languages, cloud and local execution",
+  "description": "Production-grade Agent Skills for Test Automation — 94 skills, 15+ languages, cloud and local execution",
   "repository": "https://github.com/LambdaTest/agent-skills",
-  "total_skills": 93,
+  "total_skills": 94,
   "categories": [
     "api-testing",
     "bdd-testing",
@@ -1536,6 +1536,23 @@
           "applitools-migration-skill/reference/applitools.md",
           "applitools-migration-skill/reference/playbook.md",
           "applitools-migration-skill/reference/smartui-target.md"
+        ]
+      }
+    },
+    {
+      "name": "lost-pixel-migration-skill",
+      "path": "lost-pixel-migration-skill",
+      "description": "Migrate visual regression testing from Lost Pixel (Storybook, Ladle, Histoire, page shots and custom shots, OSS or Platform mode) to TestMu AI SmartUI. Use whenever someone wants to move from Lost Pixel to SmartUI or LambdaTest, mentions lost-pixel, lostpixel.config.ts, storybookShots, pageShots, customShots, parameters.lostpixel, LOST_PIXEL_API_KEY or .lostpixel baselines, or asks for the SmartUI equivalent of a Lost Pixel option or command.",
+      "languages": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "category": "visual-testing",
+      "files": {
+        "skill_md": "lost-pixel-migration-skill/SKILL.md",
+        "reference": [
+          "lost-pixel-migration-skill/reference/lost-pixel.md",
+          "lost-pixel-migration-skill/reference/smartui-target.md"
         ]
       }
     },

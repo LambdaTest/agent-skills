@@ -165,6 +165,7 @@
         "./firebase-test-lab-migration-skill",
         "./headspin-migration-skill",
         "./kobiton-migration-skill",
+        "./lost-pixel-migration-skill",
         "./lowcode-tools-migration-skill",
         "./percy-migration-skill",
         "./perfecto-migration-skill",
