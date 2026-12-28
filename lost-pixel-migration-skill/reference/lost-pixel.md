@@ -27,6 +27,8 @@ This mapping is for v3.22.0. Check the installed version first: older ones ignor
 { "storybook": { "browsers": ["chrome"], "viewports": [[375], [1280]], "waitForTimeout": 1000 } }
 ```
 
+Storybook 6.x needs `features: { buildStoriesJson: true }` in `.storybook/main.js`, unless `storyStoreV7` is already on. Without it the build has no `stories.json` and the CLI finds no stories.
+
 Per-story `parameters.lostpixel.breakpoints` and `waitBeforeScreenshot` become `customViewports` inside the `storybook` block:
 ```json
 "customViewports": [
@@ -107,6 +109,7 @@ List each one that applies and ask the user what to do.
 
 ## 6. CI notes
 
+- In CI, pass the built folder: `npx smartui storybook ./storybook-static`. It needs no running Storybook and only `PROJECT_TOKEN`. A URL such as `http://localhost:6006` suits local runs.
 - Use Node 20.3 or later. Storybook 6 on webpack 4 then needs `NODE_OPTIONS=--openssl-legacy-provider` for `build-storybook`.
 - The Storybook CLI refuses a second build for the same commit and branch (exit 3), so re-running a job fails. Add `--force-rebuild` to the CI command if jobs are re-run.
 - The first build in a project becomes its baseline. Run it on the main branch before enabling the step for other branches.
