@@ -8,6 +8,10 @@ Source: Lost Pixel v3.22.0 source (`src/config.ts`, `src/crawler/`), `@lambdates
 
 With no shot mode in the config, Lost Pixel defaults to `storybookShots` on `storybook-static`.
 
+Other defaults: `browser` chromium, `waitBeforeScreenshot` 1000 ms, `threshold` 0. With no `breakpoints`, take the width from the images in `.lostpixel/baseline/`.
+
+This mapping is for v3.22.0. Check the installed version first: older ones ignore some options (2.17.0 has no `breakpoints`). Tell the user about any option that had no effect before you map it.
+
 ## 2. Shot modes
 
 | Lost Pixel | SmartUI |
@@ -31,6 +35,7 @@ Per-story `parameters.lostpixel.breakpoints` and `waitBeforeScreenshot` become `
 ```
 - `stories` takes case-insensitive regular expressions matched against the screenshot name, `<title>: <story name>`. Anchor them: a bare `Primary` also matches every other story with "primary" in its name. Story ids do not match.
 - Every entry needs `styles.width`, even when only the wait differs; the renderer skips entries without it. Use one entry per width.
+- An entry's `waitForTimeout` applies only to that entry's width; the main `viewports` keep the global wait. For a story that only needs a longer wait, add an entry per main width. This adds no duplicate screenshots, but check the first build: if the story is captured too early, raise the global `waitForTimeout`.
 - These viewports are added to the main `viewports`; Lost Pixel's per-story breakpoints replace the global ones. Tell the user to expect extra screenshots.
 - The `{ browser, viewport }` form of `customViewports` is for `.smartui.json` only.
 
@@ -69,7 +74,7 @@ It leaves out Ladle stories with `lostpixel.disable` and keeps their `waitBefore
 | `threshold` below 1 (fraction) | SDK: `approvalThreshold` in percent (`0.01` -> `1`); other modes: project comparison settings |
 | `threshold` of 1 or more (pixels) | gap; ask for a percentage |
 | `parameters.lostpixel.threshold` | gap; SmartUI has no per-story threshold for Storybook, Ladle or Histoire |
-| `filterShot`, `parameters.lostpixel.disable` | Storybook `include` / `exclude` patterns (`id:`, `title:`, `path:`, `name:`) |
+| `filterShot`, `parameters.lostpixel.disable` | Storybook `include` / `exclude` patterns (`id:`, `title:`, `path:`, `name:`), for example `"exclude": ["id:/^example-button--large$/"]` |
 | `beforeScreenshot` | capture: `execute.beforeSnapshot`; Storybook: `play` function |
 | `pagesJsonUrl` | script that writes `urls.json` before the capture |
 | `shotConcurrency` | `--parallel` on `smartui capture` |
@@ -99,3 +104,9 @@ List each one that applies and ask the user what to do.
 - `extraShots` and `args`: write each variation as its own story.
 - More than 5 breakpoints, or widths under 320.
 - `flakynessRetries`, `compareEngine`, `shotNameGenerator`: no equivalent.
+
+## 6. CI notes
+
+- Use Node 20.3 or later. Storybook 6 on webpack 4 then needs `NODE_OPTIONS=--openssl-legacy-provider` for `build-storybook`.
+- The Storybook CLI refuses a second build for the same commit and branch (exit 3), so re-running a job fails. Add `--force-rebuild` to the CI command if jobs are re-run.
+- The first build in a project becomes its baseline. Run it on the main branch before enabling the step for other branches.

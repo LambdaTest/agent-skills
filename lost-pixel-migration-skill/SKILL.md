@@ -37,7 +37,7 @@ Before step 1, look for tools named `smartui_*`: the SmartUI MCP server (`@lambd
 
 ### 1. Detect
 
-Grep for the fingerprints in [reference/lost-pixel.md](reference/lost-pixel.md) §1. If nothing matches, stop and say the repo does not use Lost Pixel. Otherwise record the shot modes, breakpoints, browsers, masks, thresholds, hooks, every `parameters.lostpixel` block, the CI steps, and whether `.lostpixel/baseline/` is committed.
+Grep for the fingerprints in [reference/lost-pixel.md](reference/lost-pixel.md) §1. If nothing matches, stop and say the repo does not use Lost Pixel. Otherwise record the shot modes, breakpoints, browsers, masks, thresholds, hooks, every `parameters.lostpixel` block, the CI steps, whether `.lostpixel/baseline/` is committed, the installed `lost-pixel` version, and the Node version in CI.
 
 ### 2. Plan
 
@@ -47,15 +47,15 @@ If both Storybook and another mode are used, ask where the second package goes: 
 
 ### 3. Convert
 
-1. Create the SmartUI config from §2 and map the options with §3.
+1. Install the package for each target as a dev dependency (`npm i -D @lambdatest/smartui-storybook` or `@lambdatest/smartui-cli`), create the SmartUI config from §2 and map the options with §3.
 2. `customShots` taken in Playwright: ask whether to keep the screenshots and use `smartui upload`, or replace `page.screenshot` with `smartuiSnapshot`. Default to `upload`: it needs no test changes and keeps baselines.
-3. Replace the Lost Pixel CI step. Read `PROJECT_TOKEN`, `LT_USERNAME` and `LT_ACCESS_KEY` from CI secrets and never write their values to a file.
+3. Replace the Lost Pixel CI step. Read the secrets from CI and never write their values to a file: `PROJECT_TOKEN` is enough for a static Storybook build; a Storybook URL also needs `LT_USERNAME` and `LT_ACCESS_KEY`. Follow the CI notes in §6.
 
 ### 4. Verify
 
 - The new JSON files parse, have at most 5 viewports, and every width is at least 320.
 - `.smartui.json` has no `storybook` block; `smartui-cli` rejects it.
-- Every story, page or image Lost Pixel covered is covered or listed as a gap.
+- Every story, page or image Lost Pixel covered is covered or listed as a gap. For Storybook, compare the ids in `storybook-static/stories.json` or `index.json` with the file names in `.lostpixel/baseline/`, and exclude docs-only pages that have no baseline.
 - With credentials available and the user's agreement, run one build. Otherwise give the exact command.
 - If the SmartUI MCP server is connected, check the build with it (see above).
 
