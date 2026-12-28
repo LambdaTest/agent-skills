@@ -23,6 +23,16 @@ With no shot mode in the config, Lost Pixel defaults to `storybookShots` on `sto
 { "storybook": { "browsers": ["chrome"], "viewports": [[375], [1280]], "waitForTimeout": 1000 } }
 ```
 
+Per-story `parameters.lostpixel.breakpoints` and `waitBeforeScreenshot` become `customViewports` inside the `storybook` block:
+```json
+"customViewports": [
+  { "stories": ["Primary"], "styles": { "width": 500 }, "waitForTimeout": 3000 }
+]
+```
+- `stories` takes story names (`Primary`) or component titles (`Example/Button`). Story ids do not match.
+- These viewports are added to the main `viewports`; Lost Pixel's per-story breakpoints replace the global ones. Tell the user to expect extra screenshots.
+- The `{ browser, viewport }` form of `customViewports` is for `.smartui.json` only.
+
 `.smartui.json`:
 ```json
 { "web": { "browsers": ["chrome"], "viewports": [[375], [1280]] }, "waitForTimeout": 1000 }
@@ -66,7 +76,7 @@ The app must be running. Capture opens pages from the machine it runs on, so loc
   npx smartui upload .lostpixel/baseline --ignoreResolutions --buildName "lost-pixel-baseline"
   npx smartui upload ./screenshots --ignoreResolutions --buildName "first-compare"
   ```
-  `--ignoreResolutions` matches on name alone, so an image whose height changed is still compared.
+  `--ignoreResolutions` matches on name alone, so an image whose height changed is still compared. Use it on every upload in the project, including the baseline.
 - If `.lostpixel/baseline/` also holds story or page shots, upload only the custom ones.
 - Stories and pages: start a new baseline from the main branch. SmartUI renders and names these screenshots itself, so old images do not match.
 - Platform mode keeps no baselines in the repo.
