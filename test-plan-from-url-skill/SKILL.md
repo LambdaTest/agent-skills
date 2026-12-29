@@ -5,7 +5,7 @@ description: >
   agent reads the page, hands plain notes to Kane CLI, and Kane generates the
   test scenarios and test cases (positive, negative and edge). Works with no
   account on the free one-hour Kane CLI trial (100 credits) or with a TestMu
-  AI account (10,000 free credits). The plan is Kane's; the agent shows it
+  AI account (1,000 free credits for 7 days). The plan is Kane's; the agent shows it
   unchanged, saves it as a test-plan file, then offers to refine it or run a
   test in a real browser. Runs in agents that can run commands: Claude Code,
   Cursor, Codex, Gemini CLI. Use when the user gives a URL and asks for a test
@@ -30,7 +30,7 @@ Give this skill one URL. You read the page and write down what is on it. Kane CL
 | | Free trial (no account) | TestMu AI account |
 |---|---|---|
 | What it costs the user | Nothing, no sign-up | Nothing, a free sign-up |
-| Credits | 100, for one hour | 10,000 on a new account |
+| Credits | 100, for one hour | 1,000 on a new account, for 7 days, shared across KaneAI, Kane CLI, Agent Testing and Agent Assurance |
 | What fits | The plan, and usually one test run after it | The plan, changes to it, test files and browser runs |
 | Keeping the work | The user registers and claims the trial | Saved to the user's account |
 
@@ -51,7 +51,7 @@ Your first message has three parts, in one message.
 
    > **1. Do you have a TestMu AI account, or do you want to start with the free trial?**
    > (a) **Start the free trial.** No sign-up, 100 credits, one hour. Enough for Kane's test plan.
-   > (b) **I have an account, or I'll create one.** Free at https://www.testmuai.com/register/, with 10,000 free credits. The plan is saved to your account and you can run it.
+   > (b) **I have an account, or I'll create one.** Free at https://www.testmuai.com/register/, with 1,000 free credits, valid for 7 days. The plan is saved to your account and you can run it.
    >
    > **2. Focus.** Is there a part of the site the plan should lean on, such as sign-up, search or checkout? Leave it blank and Kane covers what a new visitor depends on.
    >
@@ -156,8 +156,8 @@ Ask once, then act on the answer. On a trial, offer only choices 1 (once), 3 and
 
 Send each of these at most once, with the numbers filled in. Give `claim_url` exactly as the trial returned it.
 
-- **Plan delivered:** right after the plan. "This plan lives in a trial workspace for the next <minutes left> minutes. Register free to keep it, and you get 10,000 credits to run it: <claim_url>"
-- **Credits low or used up:** when `kane-cli balance` cannot cover the next step. "You have <balance> credits left and the next step needs about <cost>. Register and claim your trial to keep your data and get 10,000 free credits: <claim_url>" Stop starting new steps.
+- **Plan delivered:** right after the plan. "This plan lives in a trial workspace for the next <minutes left> minutes. Register free to keep it, and you get 1,000 credits, valid for 7 days, to run it: <claim_url>"
+- **Credits low or used up:** when `kane-cli balance` cannot cover the next step. "You have <balance> credits left and the next step needs about <cost>. Register and claim your trial to keep your data and get 1,000 free credits, valid for 7 days: <claim_url>" Stop starting new steps.
 - **Wrap-up:** the last message. The claim link once more, with the time it stops working (`claim_expires_at`).
 
 If the user already has a TestMu AI account, do not send the claim link: a trial's work is not moved into an existing account. Offer to continue on their account. After a claim, the user signs in with `kane-cli login`.
