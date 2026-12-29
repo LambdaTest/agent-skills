@@ -5,6 +5,7 @@
 //
 //   node lt.mjs check
 //        Prints a WARNING when the plan has real device concurrency 0 (no real-device app automation).
+//        Prints a FREE PLAN line when the account runs on the free device pool.
 //   node lt.mjs devices [--os android|ios] [--region us|eu|ap] [--grep <text>] [--json]
 //   node lt.mjs apps [--os android|ios] [--json]
 //   node lt.mjs upload-app <file|https-url> [--name <name>] [--custom-id <id>] [--team]
@@ -35,12 +36,14 @@ export const URLS = STAGE
       mobile: `https://stage-mobile-api.${STAGE_HOST}/mobile-automation/api/v1`,
       framework: `https://stage-mobile-api.${STAGE_HOST}/framework/v1`,
       dashboard: `https://stage-appautomation.${STAGE_HOST}/build`,
+      accounts: `https://stage-accounts.${STAGE_HOST}`,
     }
   : {
       manual: host("manual-api"),
       mobile: `${host("mobile-api")}/mobile-automation/api/v1`,
       framework: `${host("mobile-api")}/framework/v1`,
       dashboard: "https://appautomation.lambdatest.com/build",
+      accounts: host("accounts"),
     };
 const HUB = { prod: "mobile-hub.lambdatest.com", stage: `stage-mobile-hub.${STAGE_HOST}` };
 export const FRAMEWORK_RUNS = {
@@ -264,6 +267,21 @@ export function planWarning(d) {
   return "WARNING: this account has real device concurrency 0, so its plan does not include real-device app automation. The grid rejects runs with \"Real Mobile App Automation not allowed on your current plan\". Do not upload, clone or run anything for real devices; upgrade at https://billing.lambdatest.com/billing/plans or use the web automation skill.";
 }
 
+// Same rule as the device cloud: a positive monthly free test count means a free organisation.
+export function freePlanNote(user) {
+  const tests = Number(user?.organization?.plan_attributes?.MAX_FREE_APP_AUTOMATION_TEST_COUNT_PER_MONTH);
+  if (!(tests > 0)) return null;
+  return `FREE PLAN: ${tests} real-device Appium tests a month, on a small pool of free devices. Use ".*" for both deviceName and platformVersion so any free device can take the test; an exact model may stay queued.`;
+}
+
+// Never blocks the check: an account that cannot be read is treated as paid.
+async function fetchUser() {
+  try {
+    const res = await fetch(`${URLS.accounts}/api/user`, { headers: { Authorization: auth() }, signal: AbortSignal.timeout(10000) });
+    return res.ok ? JSON.parse(await res.text()) : null;
+  } catch { return null; }
+}
+
 export function pickId(data) {
   const keys = ["app_url", "appUrl", "app_id", "appId", "buildId", "build_id", "BuildID", "buildID", "id"];
   const seen = [];
@@ -286,7 +304,9 @@ async function main() {
       console.log(`Credentials OK for ${process.env.LT_USERNAME}${EU ? " (EU)" : ""}.`);
       console.log(`Real device concurrency: max ${d.max_concurrency ?? "?"}, running ${d.running ?? "?"}, queued ${d.queued ?? "?"} (queue limit ${d.max_queue ?? "?"}).`);
       const warning = planWarning(d);
-      if (warning) console.log(warning);
+      if (warning) return console.log(warning);
+      const free = freePlanNote(await fetchUser());
+      if (free) console.log(free);
       return;
     }
     case "devices": {

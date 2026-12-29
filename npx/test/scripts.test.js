@@ -319,6 +319,17 @@ test("lt.mjs check: warns when the plan has no real-device concurrency", () => {
   assert.doesNotMatch(ok.stdout, /WARNING/);
 });
 
+test("lt.mjs check: a free plan is told to use any free device", () => {
+  const plan = (n) => ({ data: { max_concurrency: 1 }, organization: { plan_attributes: { MAX_FREE_APP_AUTOMATION_TEST_COUNT_PER_MONTH: n } } });
+  const check = (body) => withStub("real-device-skill/scripts/lt.mjs", body, "check");
+  assert.match(check(plan(5)).stdout, /FREE PLAN: 5 .*"\.\*" for both deviceName and platformVersion/);
+  for (const body of [plan(-1), plan(0), plan(undefined), { data: { max_concurrency: 1 } }]) {
+    const r = check(body);
+    assert.equal(r.status, 0);
+    assert.doesNotMatch(r.stdout, /FREE PLAN/);
+  }
+});
+
 test("formatList: one compact line per row, empty and null data", () => {
   for (const { formatList } of [rd, web]) {
     const out = formatList({ data: [

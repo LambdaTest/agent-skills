@@ -60,6 +60,7 @@ node "<skill dir>/scripts/lt.mjs" check
 
 - Prints `Credentials OK` and the account's real-device concurrency (max, running, queued).
 - **`max 0` plus a `WARNING` line**: the plan has no real-device app automation and the grid will reject every run. Stop here: do not clone, build, upload or install anything for real devices. Tell the user in one line, point them to https://billing.lambdatest.com/billing/plans, and offer the `web-automation-skill` sample (a cloud browser needs no real-device plan) as the way to try TestMu AI now.
+- **`FREE PLAN` line**: use `".*"` for both `deviceName` and `platformVersion` in every Appium run, and skip picking a model in Step 4. An exact model that is not in the free pool stays queued.
 - `LT_USERNAME and LT_ACCESS_KEY are not set`: tell the user to copy both from https://accounts.lambdatest.com/security and `export` them in the shell that runs you (PowerShell: `$env:LT_USERNAME="..."`). Then rerun the check. Do not ask them to paste the key to you.
 - HTTP 401: the pair is wrong or from another account. HTTP 403: the plan may not include real devices; send them to https://billing.lambdatest.com/billing/plans.
 - EU data residency: `LT_REGION=eu` switches the script to the `eu-` endpoints.
