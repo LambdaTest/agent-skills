@@ -42,7 +42,7 @@ Match the language the user already uses (their repo, or what they said). Androi
    node "<skill dir>/scripts/lt.mjs" upload-app <app.url> --custom-id <app.customId>
    ```
    Keep the `APP: lt://...` value.
-6. **Pick one device.** `lt.mjs devices --os android`, then choose one current, common device (a recent Galaxy or Pixel). One device, not a list. Split its `Name-Version` into name and version.
+6. **Pick one device.** If `lt.mjs check` printed a `FREE PLAN` line, don't pick a model: use `DEVICE_NAME=".*"` and `PLATFORM_VERSION=".*"`. Otherwise `lt.mjs devices --os android`, then choose one current, common device (a recent Galaxy or Pixel). One device, not a list. Split its `Name-Version` into name and version.
 7. **Apply the fixups.** Only the listed ones, through the script, which changes nothing unless every find string matches exactly once:
    ```bash
    node "<skill dir>/scripts/lt.mjs" samples --id <id> --apply ~/testmu-ai-samples/<id> \
