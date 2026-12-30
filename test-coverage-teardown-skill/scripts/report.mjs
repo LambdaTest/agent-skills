@@ -73,7 +73,7 @@ md += `\n## Every case\n\n| Scenario | Case | Type | Result | Evidence |\n|---|-
 for (const c of cases) md += `| ${cell(c.scenario)} | ${cell(c.title)} | ${cell(c.type)} | ${c.label}${c.label === "not run" && c.not_run_reason ? ": " + cell(c.not_run_reason) : ""} | ${ev(c)} |\n`;
 if (testProblems + unclear) { md += `\n## Kane's tests that need repair\n\nKane says these failures come from its own generated test, not from the site. They do not count against the score.\n\n| Case | Result | Kane's reason |\n|---|---|---|\n`; for (const c of [...list("test problem"), ...list("unclear")]) md += `| ${cell(c.title)} | ${c.label} | ${cell(c.reason)} |\n`; }
 md += `\n## Limits\n\n- Kane planned from the pages that were read, so flows deeper in the app may be missing.\n- ${ran} of ${planned} planned cases were run.\n- Nothing that writes data was run on a site that is not the user's.\n- "Flaky" means failed once and passed once. Two runs are a small sample.\n`;
-md += `\n## Run this on your own app\n\nKane CLI: https://www.testmuai.com/kane-cli/ · A TestMu AI account is free, with 10,000 credits.\n`;
+md += `\n## Run this on your own app\n\nKane CLI: https://www.testmuai.com/kane-cli/ · A TestMu AI account is free, with 1,000 credits for 7 days.\n`;
 
 // ---------- HTML ----------
 const color = score === null ? "#6b7280" : score >= 80 ? "#15803d" : score >= 60 ? "#b45309" : "#b91c1c";
@@ -100,7 +100,7 @@ html += `<h2>Coverage by scenario</h2><table><tr><th>Scenario</th><th>Cases</th>
 html += `<h2>Every case</h2><table><tr><th>Scenario</th><th>Case</th><th>Type</th><th>Result</th><th></th></tr>${cases.map((c) => `<tr><td>${esc(c.scenario)}</td><td>${esc(c.title)}${c.label === "not run" && c.not_run_reason ? `<div class="note">${esc(c.not_run_reason)}</div>` : ""}</td><td>${esc(c.type)}</td><td>${pill(c.label)}</td><td>${evH(c)}</td></tr>`).join("")}</table>`;
 if (testProblems + unclear) html += `<h2>Kane's tests that need repair</h2><p class="note">Kane says these failures come from its own generated test, not from the site. They do not count against the score.</p><table><tr><th>Case</th><th>Result</th><th>Kane's reason</th></tr>${[...list("test problem"), ...list("unclear")].map((c) => `<tr><td>${esc(c.title)}</td><td>${pill(c.label)}</td><td>${esc(c.reason)}</td></tr>`).join("")}</table>`;
 html += `<h2>Limits</h2><ul><li>Kane planned from the pages that were read, so flows deeper in the app may be missing.</li><li>${ran} of ${planned} planned cases were run.</li><li>Nothing that writes data was run on a site that is not the user's.</li><li>"Flaky" means failed once and passed once. Two runs are a small sample.</li></ul>
-<h2>Run this on your own app</h2><p><a href="https://www.testmuai.com/kane-cli/">Kane CLI</a> plans and runs these tests from one URL. A TestMu AI account is free, with 10,000 credits.${creditTotal ? ` This teardown used ${Math.round(creditTotal)} credits.` : ""}</p></main></body></html>`;
+<h2>Run this on your own app</h2><p><a href="https://www.testmuai.com/kane-cli/">Kane CLI</a> plans and runs these tests from one URL. A TestMu AI account is free, with 1,000 credits for 7 days.${creditTotal ? ` This teardown used ${Math.round(creditTotal)} credits.` : ""}</p></main></body></html>`;
 
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, "report.md"), md);

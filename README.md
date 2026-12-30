@@ -186,7 +186,7 @@ Paste a URL and let Kane CLI plan the tests and run them in a real browser. Thes
 
 | Skill | Use it for |
 |-------|------------|
-| `test-coverage-teardown-skill` | Paste a URL and get a scored report: Kane CLI writes the test plan, runs every safe case in a real browser, failures are re-run, and the report gives a score out of 100, the site issues Kane confirmed, and coverage by scenario. Needs a free TestMu AI account (10,000 free credits); the agent signs you in. A copy-paste version is in its `prompt.md` |
+| `test-coverage-teardown-skill` | Paste a URL and get a scored report: Kane CLI writes the test plan, runs every safe case in a real browser, failures are re-run, and the report gives a score out of 100, the site issues Kane confirmed, and coverage by scenario. Needs a free TestMu AI account (1,000 free credits for 7 days); the agent signs you in. A copy-paste version is in its `prompt.md` |
 | `test-plan-from-url-skill` | Paste a URL, get a test plan from Kane CLI: scenarios with positive, negative and edge cases. Works with no account on the free Kane CLI trial. A copy-paste version is in its `prompt.md` |
 
 ```bash

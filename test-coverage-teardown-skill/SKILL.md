@@ -8,7 +8,7 @@ description: >
   minutes, posts each result as it lands, and hands over a scored report
   (score out of 100, site issues, coverage by scenario) built from Kane's
   results. It adds no findings of its own. Needs a free TestMu AI account
-  (10,000 free credits, no card); the agent asks the user to sign in when it
+  (1,000 free credits for 7 days, no card); the agent asks the user to sign in when it
   starts. Works in agents that can run commands: Claude Code, Cursor, Codex,
   Gemini CLI. Use when the user gives a URL and asks for a test coverage
   teardown, a QA audit, "what's broken on this site", "audit my app", "test
@@ -32,9 +32,9 @@ Give this skill one URL. You read the page, and Kane CLI writes the test plan an
 ## What it needs
 
 - **An agent that can run commands:** Claude Code, Cursor, Codex CLI, Gemini CLI or similar. It does not run in a chat app with no terminal; say so and stop if you have none.
-- **A TestMu AI account.** It is free to create at https://www.testmuai.com/register/, with 10,000 free credits and no card. You ask the user to sign in when you start, and the sign-in happens in their browser.
+- **A TestMu AI account.** It is free to create at https://www.testmuai.com/register/, with 1,000 free credits, valid for 7 days, and no card. The credits are shared across KaneAI, Kane CLI, Agent Testing and Agent Assurance. You ask the user to sign in when you start, and the sign-in happens in their browser.
 
-Measured on two public sites (20 cases planned and 16 run on each): the plan 52 to 141 credits, saving it 72 to 152, each run 14 to 60 credits (about 26 on average) and 1 to 3 minutes. A complete teardown used roughly 730 to 1,200 credits. Always let `kane-cli balance` decide, not these numbers.
+Measured on two public sites (20 cases planned and 16 run on each): the plan 52 to 141 credits, saving it 72 to 152, each run 14 to 60 credits (about 26 on average) and 1 to 3 minutes. A complete teardown used roughly 730 to 1,200 credits, so a larger site can need more than a new account's 1,000 credits. Always let `kane-cli balance` decide, not these numbers.
 
 ## Opening message: explain, then ask twice
 
@@ -47,7 +47,7 @@ Your first message has three parts, in one message.
 
 3. The sign-in and one question:
 
-   > **Sign in.** This runs on your TestMu AI account. It is free to create (https://www.testmuai.com/register/), with 10,000 free credits and no card. I'll open the sign-in in your browser now.
+   > **Sign in.** This runs on your TestMu AI account. It is free to create (https://www.testmuai.com/register/), with 1,000 free credits, valid for 7 days, and no card. I'll open the sign-in in your browser now.
    >
    > **The site.** (a) A public site. (b) My own app. (c) My own app, and the flows need a login.
    >
