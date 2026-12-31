@@ -41,7 +41,7 @@ from `ok: true` or from an old report on disk.
 | `remedy: plan_required`     | the org has no active Agent Assurance plan (none, an ended free trial or an expired subscription), whatever its credit balance — nothing ran or was charged; tell the user the plan does not include Rook, and for plan options point to [TestMu AI pricing](https://www.testmuai.com/pricing/), not to the trial or billing link the refusal names |
 | `remedy: upgrade_plan`      | the plan has no Rook cloud (such as Starter) — sync, cloud project status and recording runs on Rook cloud are refused; keep work local with `rook run --local`, or tell the user the plan does not include Rook cloud |
 | `remedy: reconcile`         | this agent has diverged from upstream — `rook sync`                                                                                |
-| `remedy: update`            | this version is older than the service accepts — take the version step in SKILL.md: update only with the user's authorization, then check `rook --version` is 0.2.0 or newer |
+| `remedy: update`            | this version is older than the service accepts — take the version step in SKILL.md: the user updates Rook themselves, then check `rook --version` is 0.2.0 or newer |
 | `hooks_not_approved`, `its hook scripts are not approved on this machine` or `changed since you approved them` | rook runs a profile's hook scripts only once they are approved on this machine (0.2.0) — read the files it names, tell the user what they do, then `rook profile approve <id>` with their yes; see [profiles](profiles.md) |
 | `remedy: report`            | a client bug — file an issue with `rook export logs` attached                                                                      |
 | no active agent             | `rook agent use <id>` after `rook explore`                                                                                         |
@@ -90,7 +90,9 @@ exchange; `rook profile fix` repairs it. `not_observable` means the criteria
 are about something rook cannot see (a tool call the agent made off-record,
 an image); that is a gap to report, not a failure to fix. Since 0.2.0
 `agent_server_error` means the agent answered with a 5xx: the agent is failing,
-not the profile.
+not the profile. Since 0.3.4 `agent_limited_or_unauthorised` means it answered
+401, 403 or 429: check the agent's key or its rate limit. When every answer was
+an error, the run exits 1 with `reason: "agent_only_errors"`.
 
 ## Links not saved
 

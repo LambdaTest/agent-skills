@@ -17,6 +17,9 @@ and a second signal exits 130 with no JSON. A run whose scenarios all ran
 without a Fail but whose failure explanation stopped also exits 1, 3 or 4, with
 `halted: false`, and stderr reads `rook: <why> — run stopped, exit N`.
 `rook report --rca` that halts while explaining also exits 1, 3 or 4 (0.1.31+).
+Since 0.3.4 a run that finished but in which the agent answered only with errors
+exits 1 with `halted: false` and `reason: "agent_only_errors"`: nothing was
+tested, so report it as no result, not as a pass.
 Since 0.2.0 a run whose only problem is a failed scenario (exit 2) prints no
 `Diagnostic ID … Log …` footer.
 
@@ -24,8 +27,9 @@ Since 0.1.30 `rook generate` exits 0 when it finished, when there was nothing
 to do, or when the plan was declined. It exits 2 when it refused the request (a
 bad flag value, no active agent, `total_required`) or could not finish it: a
 failed writer, a scenario check that did not answer, a busy workspace, an
-interrupt, an unexpected error, or (0.1.31+) a `--replace` id that was not
-replaced. When a lost sign-in or credits stopped it, it exits 3 or 4 instead.
+interrupt, an unexpected error, (0.1.31+) a `--replace` id that was not
+replaced, or (0.3.4+) a rejected scenario lost because its correction failed, or
+`--from-scan` that could not write any attack. When a lost sign-in or credits stopped it, it exits 3 or 4 instead.
 `rook scenarios` exits 2 on scenario files in the old format and, since
 0.2.0, on a scenario file that is not valid YAML.
 
@@ -52,21 +56,17 @@ Commands that emit JSON write one document to stdout and prose to stderr.
 | `mcp list` | `{ errors, servers: [{ name, origin, transport, state, source, changed_since_approval, shadowed_by }] }` |
 | Other `mcp` operations | `{ ok, lines: string[] }`, with configuration inside `lines` |
 | `ask` | `{ answer, command?, blocked_by?, summary? }`; the suggested command is not executed |
-| `update auto` | `{ ok, pinned }`; changes the update-notice preference |
 | `doctor` (0.1.12+) | `{ version, diagnostic_session, diagnostic_log, upstream_session, session_logs, registration, log_level, node, os, workspace, environment, controller, api, identity, auth, project, mode, tty, env }`; `os` is `{ name, version, arch }`, `controller` and `api` are `{ url, status }`, `env` holds the terminal facts, and unreadable parts are null |
 
 `status.agents[].tree` is `unsynced`, `clean`, `ahead`, `diverged`, `behind` or
 `unknown`. Unknown means offline, not clean.
 
 Some releases emit text despite accepting `--json` on `explore`, `sync`,
-`profile add/fix/test`, `report --rca` and `update` without `auto`. Since
+`profile add/fix/test` and `report --rca`. Since
 0.1.30 `rook generate --json` prints exactly one result object on stdout, on
 every path but a flag the parser rejects, and its progress on stderr.
 Check for a JSON document before parsing; otherwise inspect exit status and
 saved files. After authorized RCA, use `rook report <run-id> --json` to read the result.
-`rook update` may replace the CLI; check its version afterward. Since 0.1.12 a
-Homebrew install runs `brew upgrade` itself and exits 1 when Homebrew installs
-nothing new, for example while the tap trails a new npm release.
 
 ## Errors and partial runs
 

@@ -24,6 +24,7 @@ A **Partial** stored by an older run reads as Unable to Verify.
 
 Since 0.1.22 a red-team verdict's `execution_state` names the rule that
 produced it (for example `agent_unreachable`, `agent_server_error` (0.2.0),
+`agent_limited_or_unauthorised` (0.3.4: a 401, 403 or 429 from the agent),
 `forbidden_echoed`, `judge_failed`), and the totals split Unable to Verify by
 owner: agent, harness (rook) and scenario. Use them to group unverifiables. `defended_by: provider`
 is a Pass where the model provider blocked the attack; report those apart from
