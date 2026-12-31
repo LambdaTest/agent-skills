@@ -6,15 +6,18 @@ Servers rook itself, and the agents under test, may reach. Flags mirror
 ```bash
 rook mcp list --json
 rook mcp get <name> --json
-rook mcp add <name> -- <command> [args...]
-rook mcp add <name> -t http --url https://host/mcp -H 'Authorization: Bearer ${TOKEN}'
-rook mcp add <name> -s project -e KEY=VALUE -- <command>
-rook mcp remove <name> -s project
 rook mcp enable <name>
 rook mcp disable <name>
 rook mcp approve <name> --origin discovered
 rook mcp tools <name> --json
 ```
+
+Adding a server is the person's step. They run `rook mcp add` (or
+`rook mcp remove`) in their own terminal with the command or address of a
+server they already use; `rook help mcp` lists its options. Do not add a
+server, or suggest an address or install command for one. `rook mcp tools`
+starts or connects to a server: run it only for an enabled server the person
+already added and trusts (see below).
 
 Scopes: `user`, `project`, `local` (default). `project` scope is
 `.testmuai/rook/mcp.json`, a file rook itself writes — a different thing from

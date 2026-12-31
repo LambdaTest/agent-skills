@@ -79,8 +79,12 @@ When the agent answers with an HTTP error, the `execute` hook exits non-zero
 and prints `{"http_status": N}` as its last stdout line. A 5xx the agent
 answered is then Unable to Verify (`agent_server_error`) and does not count
 toward stopping the run after three unreached scenarios; 502 to 504, 520 to 526
-and 599 still mean the agent was never reached. Profiles that `rook profile add`
-writes from 0.2.0 do this. An older hook that prints no code works as before.
+and 599 still mean the agent was never reached. Since 0.3.4 the same holds for
+400, 401, 402, 403, 409, 413, 415, 422 and 429, on `open` too: the run goes on.
+Profiles that `rook profile add` writes from 0.2.0 print the code. An older hook
+that prints none works as before. Hooks written from 0.3.4 also keep the key and
+the message when the agent's address redirects to itself with a slash or to
+https; an existing profile needs `rook profile add` again for that.
 
 A hook keeps a file as evidence by writing it to `ROOK_ARTIFACTS_DIR`. A path
 in a hook's reply is copied only from inside the scenario's own folder; other

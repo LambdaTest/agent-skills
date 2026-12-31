@@ -2,9 +2,12 @@
 
 `rook scan` and `rook generate --from-scan` need Rook 0.3.0 or newer. The
 version step in SKILL.md accepts 0.2.0, so check for 0.3.0 here. On an older
-version, ask to update with the command that step gives, run `rook --version`
-again, and continue only on 0.3.0 or newer. If the person declines, say that
-their version cannot scan, and stop.
+version, tell the person that scanning needs 0.3.0 or newer and that they
+update Rook themselves, as the
+[installation instructions](https://github.com/LambdaTest/rook#install)
+describe. When they say it is done, run `rook --version` again, and continue
+only on 0.3.0 or newer. If they decline, say that their version cannot scan,
+and stop.
 
 It reads agent settings, MCP server definitions, hooks, skills, instruction
 files and agent code, and lists security problems. It runs none of that code,
@@ -49,10 +52,13 @@ as an incomplete scan. Never treat it as a pass.
   patterns and are listed for a person to judge.
 - Show the person the lines that start with "Not checked". They name what the
   scan left out.
-- A harmful command in an instruction file is found inside a code block, but
-  not when it stands as plain text. Tool code is checked less thoroughly in
-  TypeScript and JavaScript than in Python. After a scan of one folder, scan
-  the whole project before you call a finding resolved.
+- A harmful command that stands as plain text in an instruction file is listed
+  but never fails a build (0.3.4+; 0.3.0 finds it only inside a code block, and
+  checks TypeScript and JavaScript less thoroughly than Python). After a scan of
+  one folder, scan the whole project before you call a finding resolved.
+- After an update to 0.3.4 or newer, dismissed findings of MCP-909, MCP-910 and
+  MCP-911 open once more, and so can AGT-914 and AGT-915. Tell the person: they
+  review and dismiss them again. Do not do it for them.
 - Findings are saved in
   `.testmuai/rook/projects/<project>/scan/runs/<scan-id>/`. Never dismiss one,
   or approve a baseline with `--write-baseline`, unless the person asks for it.
@@ -78,7 +84,9 @@ from spending. Add `--total <n>` to write fewer.
 
 Run only the scenarios it wrote: pass the ids in its `written` list to `--only`.
 Without `--only`, a run also picks other saved scenarios. If `written` is empty,
-stop and say why. The attacks reach the real agent when they run: the rules in
+stop and say why. Since 0.3.4 the command then exits 2 with `ok: false` when it
+tried and could not write any attack. Do not run it again unless something
+changed: writing costs credits. The attacks reach the real agent when they run: the rules in
 SKILL.md's authorization section apply. Read the report by the id of this run,
 and only when the run finished. A plain `rook report` can show an older run.
 
@@ -92,9 +100,11 @@ and only when the run finished. A plain `rook report` can show an older run.
 | Suspected | Not fully tested yet |
 | Not testable | No attack can test it. Fix it from the file |
 
-A finding that fits none of the agent's features, such as one in a settings
-file, can get an attack written for a different feature. Compare the scenario
-with the finding before you report it as Confirmed or Not reproduced.
+Since 0.3.4 a finding that fits none of the agent's features, such as one in a
+settings file, gets no attack and stays Suspected. Before, it could get an attack
+written for a different feature, and that link can remain for a finding about a
+tool. Compare the scenario with the finding before you report it as Confirmed or
+Not reproduced.
 
 A `--local` run changes no status. `rook sync` also sends the saved scans to the
 web app's Security page, with keys masked.
