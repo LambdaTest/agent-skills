@@ -146,6 +146,20 @@
       ]
     },
     {
+      "name": "testmu-embody",
+      "description": "Agent skills for TestMu Embody: lease real phones, Macs, Linux desktops and cloud Chrome to agents over MCP.",
+      "source": "./",
+      "strict": false,
+      "category": "testing",
+      "license": "Apache-2.0",
+      "homepage": "https://www.testmuai.com/embody/",
+      "repository": "https://github.com/LambdaTest/embody",
+      "skills": [
+        "./embody-skill",
+        "./embody-browser-skill"
+      ]
+    },
+    {
       "name": "testmu-migrations",
       "description": "Agent skills that move existing test suites from other testing clouds (BrowserStack, Sauce Labs and others) to TestMu AI.",
       "source": "./",
